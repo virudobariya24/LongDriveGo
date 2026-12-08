@@ -1,0 +1,75 @@
+{% extends 'shared_ui/layouts/sidebar_shell.html' %}
+
+{% block title %}Shared UI System — LongDriveGo{% endblock %}
+{% block sidebar_badge %}Design System{% endblock %}
+{% block page_heading %}LongDriveGo Shared UI{% endblock %}
+{% block header_pill %}UI Tokens{% endblock %}
+
+{% block sidebar_nav %}
+  <a href="#overview" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-ldg-gold text-white shadow-sm">
+    Overview
+  </a>
+  <a href="#palette" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">
+    Brand Palette
+  </a>
+  <a href="#components" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">
+    Buttons &amp; Badges
+  </a>
+{% endblock %}
+
+{% block panel_body %}
+<div id="overview" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <span class="text-xs font-semibold uppercase tracking-wider text-ldg-gold">Design System</span>
+  <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Shared UI Architecture</h2>
+  <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+    Common base template, Tailwind CSS tokens, header navigation, and responsive sidebar shell shared across Public Website, User Panel, Staff Panel, and Web Admin.
+  </p>
+</div>
+
+<section id="palette" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900 mb-4">Brand Color Palette</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="rounded-xl overflow-hidden border border-slate-200">
+      <div class="h-20 bg-ldg-navy"></div>
+      <div class="p-4">
+        <p class="font-bold text-slate-900">Navy</p>
+        <p class="text-xs font-mono text-slate-500">#0E4D47 &middot; bg-ldg-navy</p>
+      </div>
+    </div>
+    <div class="rounded-xl overflow-hidden border border-slate-200">
+      <div class="h-20 bg-ldg-gold"></div>
+      <div class="p-4">
+        <p class="font-bold text-slate-900">Gold</p>
+        <p class="text-xs font-mono text-slate-500">#8C6A1F &middot; bg-ldg-gold</p>
+      </div>
+    </div>
+    <div class="rounded-xl overflow-hidden border border-slate-200">
+      <div class="h-20 bg-ldg-rust"></div>
+      <div class="p-4">
+        <p class="font-bold text-slate-900">Rust</p>
+        <p class="text-xs font-mono text-slate-500">#B45 &middot; bg-ldg-rust</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="components" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+  <div>
+    <h2 class="text-lg font-bold text-slate-900 mb-3">Buttons</h2>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">Primary Navy</button>
+      <button type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white transition-colors">Accent Gold</button>
+      <button type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-ldg-rust hover:bg-ldg-rust-dark text-white transition-colors">Alert Rust</button>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="text-lg font-bold text-slate-900 mb-3">Status Badges</h2>
+    <div class="flex flex-wrap gap-2">
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-ldg-navy">Confirmed / Active</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold-soft text-ldg-gold">In Progress / Gold</span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-ldg-rust-soft text-ldg-rust">Attention / Maintenance</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

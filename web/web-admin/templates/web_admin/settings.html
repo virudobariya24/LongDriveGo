@@ -1,0 +1,46 @@
+{% extends 'web_admin/base_admin.html' %}
+
+{% block admin_title %}Platform Settings{% endblock %}
+{% block admin_heading %}Platform Settings{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900 mb-4">General Configuration</h2>
+  <form method="post" class="space-y-5 max-w-2xl">
+    {% csrf_token %}
+    <div>
+      <label for="brand_name" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Brand Name</label>
+      <input id="brand_name" name="brand_name" type="text" value="{{ cfg.brand_name }}"
+             class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="support_email" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Support Email</label>
+        <input id="support_email" name="support_email" type="email" value="{{ cfg.support_email }}"
+               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+      </div>
+      <div>
+        <label for="support_phone" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Support Phone</label>
+        <input id="support_phone" name="support_phone" type="text" value="{{ cfg.support_phone }}"
+               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+      </div>
+    </div>
+    <div class="space-y-3 pt-2">
+      <label class="flex items-center gap-3 text-sm text-slate-700 cursor-pointer">
+        <input type="checkbox" name="auto_assign" {% if cfg.auto_assign %}checked{% endif %}
+               class="w-4 h-4 rounded border-slate-300 text-ldg-navy focus:ring-ldg-navy" />
+        <span>Enable automatic driver dispatch for confirmed trips</span>
+      </label>
+      <label class="flex items-center gap-3 text-sm text-slate-700 cursor-pointer">
+        <input type="checkbox" name="maintenance_mode" {% if cfg.maintenance_mode %}checked{% endif %}
+               class="w-4 h-4 rounded border-slate-300 text-ldg-rust focus:ring-ldg-rust" />
+        <span>Enable public maintenance banner</span>
+      </label>
+    </div>
+    <button type="submit"
+            class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
+      Save Settings
+    </button>
+  </form>
+</div>
+{% endblock %}

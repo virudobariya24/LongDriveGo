@@ -1,0 +1,119 @@
+:root {
+  --ldg-navy: #0E4D47;
+  --ldg-navy-dark: #093530;
+  --ldg-navy-light: #166B63;
+  --ldg-gold: #8C6A1F;
+  --ldg-gold-light: #B08930;
+  --ldg-rust: #B45;
+  --ldg-rust-dark: #963645;
+  --ldg-surface: #F8FAFC;
+  --ldg-ink: #0F172A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessible focus ring using brand gold */
+:focus-visible {
+  outline: 2px solid var(--ldg-gold);
+  outline-offset: 2px;
+}
+
+/* Smooth mobile drawer transition */
+.mobile-drawer {
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+/* Keyframe Animations */
+@keyframes ldgFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ldgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ldgPulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.4;
+  }
+}
+
+/* Reusable Animation Utilities */
+.ldg-animate-enter {
+  animation: ldgFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ldg-animate-fade {
+  animation: ldgFadeIn 0.35s ease-out both;
+}
+
+.ldg-stagger-1 {
+  animation-delay: 80ms;
+}
+
+.ldg-stagger-2 {
+  animation-delay: 160ms;
+}
+
+.ldg-stagger-3 {
+  animation-delay: 240ms;
+}
+
+.ldg-card-hover {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ldg-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(14, 77, 71, 0.16);
+}
+
+.ldg-btn-press {
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ldg-btn-press:active {
+  transform: scale(0.98);
+}
+
+.ldg-live-dot {
+  animation: ldgPulseRing 2s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ldg-animate-enter,
+  .ldg-animate-fade,
+  .ldg-live-dot {
+    animation: none !important;
+  }
+  .ldg-card-hover,
+  .ldg-btn-press {
+    transition: none !important;
+  }
+  .ldg-card-hover:hover {
+    transform: none;
+  }
+}

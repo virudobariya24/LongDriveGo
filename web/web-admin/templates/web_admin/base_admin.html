@@ -1,0 +1,37 @@
+{% extends 'shared_ui/layouts/sidebar_shell.html' %}
+
+{% block title %}{% block admin_title %}Web Admin{% endblock %} — LongDriveGo{% endblock %}
+{% block sidebar_badge %}Web Admin Console{% endblock %}
+{% block page_heading %}{% block admin_heading %}Web Admin Console{% endblock %}{% endblock %}
+{% block header_pill %}Admin Access{% endblock %}
+
+{% block sidebar_nav %}
+  <a href="{% url 'web_admin' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'overview' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    System Overview
+  </a>
+  <a href="{% url 'web_admin_fleet' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'fleet' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    Fleet Registry
+  </a>
+  <a href="{% url 'web_admin_staff' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'staff' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    Staff &amp; Drivers
+  </a>
+  <a href="{% url 'web_admin_trips' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'trips' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    Trips &amp; Bookings
+  </a>
+  <a href="{% url 'web_admin_pricing' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'pricing' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    Pricing &amp; Zones
+  </a>
+  <a href="{% url 'web_admin_settings' %}"
+     class="block px-3.5 py-2.5 rounded-xl text-sm transition-colors {% if active_tab == 'settings' %}font-semibold bg-ldg-gold text-white shadow-sm{% else %}font-medium text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">
+    Platform Settings
+  </a>
+{% endblock %}
+
+{% block panel_body %}
+  {% block admin_content %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'shared_ui/base.html' %}
+
+{% block title %}User Panel — LongDriveGo{% endblock %}
+{% block portal_label %}User Panel{% endblock %}
+
+{% block header_nav %}
+  <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white">Overview</a>
+  <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">My Bookings</a>
+  <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Saved Routes</a>
+  <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Invoices</a>
+  <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Profile</a>
+{% endblock %}
+
+{% block mobile_nav %}
+  <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium bg-white/15 text-white">Overview</a>
+  <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">My Bookings</a>
+  <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Saved Routes</a>
+  <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Invoices</a>
+  <a href="#" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Profile</a>
+{% endblock %}
+
+{% block content %}
+<!-- Page Title Bar -->
+<div class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <span class="text-xs font-semibold uppercase tracking-wider text-ldg-gold">Traveler Workspace</span>
+    <h1 class="text-2xl font-bold text-slate-900">User Panel</h1>
+  </div>
+</div>
+
+<!-- Responsive Header-Layout Content (No Sidebar) -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 ldg-animate-enter">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Upcoming Trips</p>
+      <p class="mt-2 text-2xl font-extrabold text-ldg-navy">2</p>
+      <p class="mt-1 text-xs text-slate-500">Next departure tomorrow</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Reward Points</p>
+      <p class="mt-2 text-2xl font-extrabold text-ldg-gold">1,450</p>
+      <p class="mt-1 text-xs text-slate-500">Gold tier active</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Alerts</p>
+      <p class="mt-2 text-2xl font-extrabold text-ldg-rust">1</p>
+      <p class="mt-1 text-xs text-slate-500">Driver assigned for Trip #402</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      <h2 class="text-lg font-bold text-slate-900">Recent Bookings</h2>
+      <a href="#" class="inline-flex justify-center px-4 py-2 rounded-xl text-sm font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white transition-colors">
+        + New Booking
+      </a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left text-sm">
+        <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="py-3 pr-4">Trip ID</th>
+            <th class="py-3 pr-4">Route</th>
+            <th class="py-3 pr-4">Vehicle</th>
+            <th class="py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="py-3.5 pr-4 font-semibold text-slate-900">#LDG-402</td>
+            <td class="py-3.5 pr-4 text-slate-700">Bengaluru &rarr; Mysuru</td>
+            <td class="py-3.5 pr-4 text-slate-600">Highway SUV</td>
+            <td class="py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-ldg-navy">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="py-3.5 pr-4 font-semibold text-slate-900">#LDG-389</td>
+            <td class="py-3.5 pr-4 text-slate-700">Pune &rarr; Mumbai</td>
+            <td class="py-3.5 pr-4 text-slate-600">Executive Sedan</td>
+            <td class="py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-gold-soft text-ldg-gold">Completed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

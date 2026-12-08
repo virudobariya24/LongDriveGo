@@ -1,0 +1,69 @@
+{% extends 'web_admin/base_admin.html' %}
+
+{% block admin_title %}Trips &amp; Bookings{% endblock %}
+{% block admin_heading %}Trips &amp; Bookings{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+    <h2 class="text-lg font-bold text-slate-900">Trip Dispatch Control</h2>
+    <div class="flex flex-wrap gap-2">
+      {% for st in "All,Pending,Confirmed,En Route,Completed" %}
+      {% endfor %}
+      <a href="?status=All" class="px-3 py-1.5 rounded-xl text-xs font-semibold {% if status_filter == 'All' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">All</a>
+      <a href="?status=Pending" class="px-3 py-1.5 rounded-xl text-xs font-semibold {% if status_filter == 'Pending' %}bg-ldg-rust text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Pending</a>
+      <a href="?status=Confirmed" class="px-3 py-1.5 rounded-xl text-xs font-semibold {% if status_filter == 'Confirmed' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">Confirmed</a>
+      <a href="?status=En+Route" class="px-3 py-1.5 rounded-xl text-xs font-semibold {% if status_filter == 'En Route' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">En Route</a>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+        <tr>
+          <th class="py-3 pr-4">Trip ID</th>
+          <th class="py-3 pr-4">Route</th>
+          <th class="py-3 pr-4">Passenger</th>
+          <th class="py-3 pr-4">Fare</th>
+          <th class="py-3 pr-4">Assign Driver &amp; Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for trip in trips %}
+        <tr>
+          <td class="py-3.5 pr-4 font-semibold text-slate-900">{{ trip.id }}</td>
+          <td class="py-3.5 pr-4 text-slate-800">{{ trip.route }}</td>
+          <td class="py-3.5 pr-4 text-slate-600">{{ trip.passenger }}</td>
+          <td class="py-3.5 pr-4 font-semibold text-ldg-navy">&#8377;{{ trip.fare }}</td>
+          <td class="py-3.5">
+            <form method="post" class="flex flex-wrap items-center gap-2">
+              {% csrf_token %}
+              <input type="hidden" name="trip_id" value="{{ trip.id }}" />
+              <select name="driver" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-ldg-navy">
+                <option value="Unassigned" {% if trip.driver == 'Unassigned' %}selected{% endif %}>Unassigned</option>
+                {% for d in drivers %}
+                <option value="{{ d }}" {% if trip.driver == d %}selected{% endif %}>{{ d }}</option>
+                {% endfor %}
+              </select>
+              <select name="status" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-ldg-navy">
+                <option value="Pending" {% if trip.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Confirmed" {% if trip.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                <option value="En Route" {% if trip.status == 'En Route' %}selected{% endif %}>En Route</option>
+                <option value="Completed" {% if trip.status == 'Completed' %}selected{% endif %}>Completed</option>
+              </select>
+              <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
+                Save
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="py-6 text-center text-slate-500">No trips found for this filter.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'web_admin/base_admin.html' %}
+
+{% block admin_title %}Pricing &amp; Zones{% endblock %}
+{% block admin_heading %}Pricing &amp; Zones{% endblock %}
+
+{% block admin_content %}
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900 mb-4">Add Route Corridor</h2>
+  <form method="post" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="add" />
+    <div>
+      <label for="corridor" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Corridor</label>
+      <input id="corridor" name="corridor" type="text" required placeholder="e.g., Kochi <-> Munnar"
+             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+    </div>
+    <div>
+      <label for="base_fare" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Base Fare (&#8377;)</label>
+      <input id="base_fare" name="base_fare" type="number" min="0" required placeholder="2500"
+             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+    </div>
+    <div>
+      <label for="per_km" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Per KM (&#8377;)</label>
+      <input id="per_km" name="per_km" type="number" min="0" required placeholder="18"
+             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+    </div>
+    <button type="submit"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white transition-colors">
+      + Add Corridor
+    </button>
+  </form>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900 mb-4">Active Corridors</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for z in pricing %}
+    <div class="rounded-xl border border-slate-200 p-4 bg-slate-50 flex flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-slate-500">{{ z.id }}</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold {% if z.active %}bg-emerald-50 text-ldg-navy{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
+            {% if z.active %}Active{% else %}Paused{% endif %}
+          </span>
+        </div>
+        <h3 class="mt-2 font-bold text-slate-900">{{ z.corridor }}</h3>
+        <p class="mt-1 text-sm text-slate-600">Base: &#8377;{{ z.base_fare }} &middot; &#8377;{{ z.per_km }}/km</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="toggle" />
+        <input type="hidden" name="zone_id" value="{{ z.id }}" />
+        <button type="submit" class="w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition-colors">
+          {% if z.active %}Pause Corridor{% else %}Activate Corridor{% endif %}
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

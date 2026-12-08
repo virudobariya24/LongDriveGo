@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}LongDriveGo — Reliable long-distance rides, fleet operations, and travel management.{% endblock %}" />
+  <title>{% block title %}LongDriveGo{% endblock %}</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with LongDriveGo Brand Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ldg: {
+              navy: '#0E4D47',
+              'navy-dark': '#093530',
+              'navy-light': '#166B63',
+              gold: '#8C6A1F',
+              'gold-light': '#B08930',
+              'gold-soft': '#FBF7EE',
+              rust: '#B45',
+              'rust-dark': '#963645',
+              'rust-soft': '#FDF2F4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Theme Variables & Helpers -->
+  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
+  <!-- Skip to main content for keyboard accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ldg-gold focus:text-white focus:font-semibold">
+    Skip to content
+  </a>
+
+  {% block navbar %}
+    {% include 'shared_ui/components/navbar.html' %}
+  {% endblock %}
+
+  <main id="main-content" class="flex-1 w-full">
+    {% if messages %}
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-2">
+        {% for message in messages %}
+          <div role="alert" class="rounded-lg border px-4 py-3 text-sm font-medium {% if message.tags == 'error' %}bg-ldg-rust-soft border-ldg-rust text-ldg-rust-dark{% elif message.tags == 'warning' %}bg-ldg-gold-soft border-ldg-gold text-ldg-gold{% else %}bg-emerald-50 border-ldg-navy text-ldg-navy{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    {% include 'shared_ui/components/footer.html' %}
+  {% endblock %}
+
+  <script src="{% static 'shared_ui/js/main.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

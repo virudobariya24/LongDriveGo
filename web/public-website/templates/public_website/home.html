@@ -1,0 +1,115 @@
+{% extends 'shared_ui/base.html' %}
+
+{% block title %}LongDriveGo — Intercity Travel &amp; Fleet Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-ldg-navy via-ldg-navy-dark to-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 ldg-animate-enter">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold/20 text-ldg-gold-light border border-ldg-gold/40">
+          LongDriveGo Platform
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Long-distance travel built for comfort, clarity, and control.
+        </h1>
+        <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+          Book verified intercity rides, coordinate fleet dispatch, and manage operations from one unified, responsive web architecture.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="#quick-estimate"
+             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white shadow-lg transition-colors">
+            Plan Your Route
+          </a>
+          <a href="#features"
+             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors">
+            Explore Services
+          </a>
+        </div>
+      </div>
+
+      <!-- Responsive Quick Booking Card -->
+      <div id="quick-estimate" class="lg:col-span-5 ldg-animate-enter ldg-stagger-1">
+        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-200 ldg-card-hover">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-lg font-bold text-ldg-navy">Quick Route Estimate</h2>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-rust-soft text-ldg-rust">
+              <span class="w-2 h-2 rounded-full bg-ldg-rust ldg-live-dot"></span>
+              Live Preview
+            </span>
+          </div>
+          <form class="space-y-4" onsubmit="event.preventDefault();">
+            <div>
+              <label for="pickup" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Pickup City</label>
+              <input id="pickup" type="text" placeholder="e.g., Bengaluru"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+            </div>
+            <div>
+              <label for="dropoff" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Destination City</label>
+              <input id="dropoff" type="text" placeholder="e.g., Mysuru"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="trip-date" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Date</label>
+                <input id="trip-date" type="date"
+                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+              </div>
+              <div>
+                <label for="cabin" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Vehicle</label>
+                <select id="cabin"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+                  <option>Executive Sedan</option>
+                  <option>Highway SUV</option>
+                  <option>Tourer Van</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit"
+                    class="w-full py-3 rounded-xl font-semibold text-sm bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
+              Check Availability
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Built for Intercity Travel</h2>
+    <p class="mt-2 text-sm sm:text-base text-slate-600">
+      Reliable vehicles, transparent pricing, and 24/7 route support for every long-distance journey.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-1">
+      <div class="w-10 h-10 rounded-xl bg-ldg-navy/10 text-ldg-navy flex items-center justify-center font-bold mb-4">
+        01
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Executive Fleet</h3>
+      <p class="mt-1.5 text-sm text-slate-600">Inspected sedans, highway SUVs, and tourer vans ready for long-haul comfort.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-2">
+      <div class="w-10 h-10 rounded-xl bg-ldg-gold-soft text-ldg-gold flex items-center justify-center font-bold mb-4">
+        02
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Verified Chauffeurs</h3>
+      <p class="mt-1.5 text-sm text-slate-600">Experienced highway drivers with real-time dispatch monitoring and route support.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-3 sm:col-span-2 lg:col-span-1">
+      <div class="w-10 h-10 rounded-xl bg-ldg-rust-soft text-ldg-rust flex items-center justify-center font-bold mb-4">
+        03
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Clear Route Fares</h3>
+      <p class="mt-1.5 text-sm text-slate-600">Upfront corridor estimates with zero hidden charges from pickup to drop-off.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

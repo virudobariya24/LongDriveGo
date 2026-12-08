@@ -1,0 +1,68 @@
+{% extends 'shared_ui/layouts/sidebar_shell.html' %}
+
+{% block title %}Staff Panel — LongDriveGo{% endblock %}
+{% block sidebar_badge %}Operations Desk{% endblock %}
+{% block page_heading %}Staff Panel{% endblock %}
+{% block header_pill %}Dispatch Mode{% endblock %}
+
+{% block sidebar_nav %}
+  <a href="{% url 'staff_panel' %}" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-ldg-gold text-white shadow-sm">
+    Dispatch Queue
+  </a>
+  <a href="#" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">
+    Driver Check-ins
+  </a>
+  <a href="#" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">
+    Vehicle Inspections
+  </a>
+  <a href="#" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">
+    Support Escalations
+  </a>
+{% endblock %}
+
+{% block panel_body %}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Dispatches</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-navy">18</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Assignments</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-gold">5</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Urgent Tickets</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-rust">2</p>
+  </div>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900 mb-4">Today's Dispatch Board</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+        <tr>
+          <th class="py-3 pr-4">Shift</th>
+          <th class="py-3 pr-4">Route</th>
+          <th class="py-3 pr-4">Driver</th>
+          <th class="py-3">State</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr>
+          <td class="py-3.5 pr-4 font-semibold text-slate-900">06:30 AM</td>
+          <td class="py-3.5 pr-4 text-slate-700">Delhi &rarr; Jaipur</td>
+          <td class="py-3.5 pr-4 text-slate-600">R. Sharma</td>
+          <td class="py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-ldg-navy">En Route</span></td>
+        </tr>
+        <tr>
+          <td class="py-3.5 pr-4 font-semibold text-slate-900">08:00 AM</td>
+          <td class="py-3.5 pr-4 text-slate-700">Chennai &rarr; Puducherry</td>
+          <td class="py-3.5 pr-4 text-slate-600">Unassigned</td>
+          <td class="py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-rust-soft text-ldg-rust">Needs Driver</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

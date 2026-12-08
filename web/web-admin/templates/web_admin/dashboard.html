@@ -1,0 +1,86 @@
+{% extends 'web_admin/base_admin.html' %}
+
+{% block admin_title %}System Overview{% endblock %}
+{% block admin_heading %}Web Admin Console{% endblock %}
+
+{% block admin_content %}
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Fleet</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-navy">{{ stats.total_fleet }}</p>
+    <p class="mt-1 text-xs text-slate-500">{{ stats.active_vehicles }} active</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Staff &amp; Drivers</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-navy">{{ stats.total_staff }}</p>
+    <p class="mt-1 text-xs text-slate-500">{{ stats.on_duty_staff }} on duty</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Zones</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-gold">{{ stats.active_zones }}</p>
+    <p class="mt-1 text-xs text-slate-500">{{ stats.total_trips }} total trips</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Attention Needed</p>
+    <p class="mt-2 text-2xl font-extrabold text-ldg-rust">{{ stats.maintenance_vehicles|add:stats.pending_trips }}</p>
+    <p class="mt-1 text-xs text-slate-500">{{ stats.maintenance_vehicles }} maintenance, {{ stats.pending_trips }} pending</p>
+  </div>
+</div>
+
+<!-- Recent Trips & Quick Fleet Snapshot -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+  <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <h2 class="text-lg font-bold text-slate-900">Recent Trips</h2>
+      <a href="{% url 'web_admin_trips' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Manage all &rarr;</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left text-sm">
+        <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="py-2.5 pr-4">Trip</th>
+            <th class="py-2.5 pr-4">Route</th>
+            <th class="py-2.5 pr-4">Driver</th>
+            <th class="py-2.5">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for trip in recent_trips %}
+          <tr>
+            <td class="py-3 pr-4 font-semibold text-slate-900">{{ trip.id }}</td>
+            <td class="py-3 pr-4 text-slate-700">{{ trip.route }}</td>
+            <td class="py-3 pr-4 text-slate-600">{{ trip.driver }}</td>
+            <td class="py-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if trip.status == 'Pending' %}bg-ldg-rust-soft text-ldg-rust{% elif trip.status == 'En Route' %}bg-ldg-gold-soft text-ldg-gold{% else %}bg-emerald-50 text-ldg-navy{% endif %}">
+                {{ trip.status }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <h2 class="text-lg font-bold text-slate-900">Fleet Snapshot</h2>
+      <a href="{% url 'web_admin_fleet' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Open registry &rarr;</a>
+    </div>
+    <ul class="space-y-3">
+      {% for v in fleet_preview %}
+      <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div>
+          <p class="text-sm font-semibold text-slate-900">{{ v.model }}</p>
+          <p class="text-xs text-slate-500">{{ v.plate }} &middot; {{ v.category }}</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Active' %}bg-emerald-50 text-ldg-navy{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
+          {{ v.status }}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
