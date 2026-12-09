@@ -99,6 +99,30 @@ html {
   animation: ldgPulseRing 2s ease-in-out infinite;
 }
 
+/* Desktop Collapsible Sidebar */
+@media (min-width: 1024px) {
+  #panel-sidebar.ldg-sidebar-collapsed {
+    width: 5rem !important;
+  }
+  #panel-sidebar.ldg-sidebar-collapsed .sidebar-hide-collapsed {
+    display: none !important;
+  }
+  #panel-sidebar.ldg-sidebar-collapsed .sidebar-brand-row {
+    justify-content: center !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  #panel-sidebar.ldg-sidebar-collapsed nav a {
+    justify-content: center !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  #panel-sidebar.ldg-sidebar-collapsed .sidebar-footer-card {
+    justify-content: center !important;
+    padding: 0.625rem !important;
+  }
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {

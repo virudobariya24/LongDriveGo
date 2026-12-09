@@ -40,7 +40,7 @@
   </script>
 
   <!-- Custom Theme Variables & Helpers -->
-  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}?v=3" />
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
@@ -71,7 +71,7 @@
     {% include 'shared_ui/components/footer.html' %}
   {% endblock %}
 
-  <script src="{% static 'shared_ui/js/main.js' %}" defer></script>
+  <script src="{% static 'shared_ui/js/main.js' %}?v=3" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

@@ -6,56 +6,109 @@
 {% block admin_content %}
 <!-- KPI Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Fleet</p>
-    <p class="mt-2 text-2xl font-extrabold text-ldg-navy">{{ stats.total_fleet }}</p>
-    <p class="mt-1 text-xs text-slate-500">{{ stats.active_vehicles }} active</p>
+  <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-ldg-navy p-5 shadow-sm ldg-card-hover">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Available Cars</p>
+        <p class="mt-2 text-3xl font-extrabold text-ldg-navy">{{ stats.available_cars }}</p>
+      </div>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ldg-navy/10 text-ldg-navy">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2" />
+        </svg>
+      </span>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">Out of {{ stats.total_fleet }} total cars</p>
   </div>
-  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Staff &amp; Drivers</p>
-    <p class="mt-2 text-2xl font-extrabold text-ldg-navy">{{ stats.total_staff }}</p>
-    <p class="mt-1 text-xs text-slate-500">{{ stats.on_duty_staff }} on duty</p>
+
+  <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-ldg-gold p-5 shadow-sm ldg-card-hover">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cars On Trip</p>
+        <p class="mt-2 text-3xl font-extrabold text-ldg-gold">{{ stats.on_trip_cars }}</p>
+      </div>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ldg-gold-soft text-ldg-gold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4" />
+        </svg>
+      </span>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">{{ stats.on_trip_drivers }} driver{{ stats.on_trip_drivers|pluralize }} out on route</p>
   </div>
-  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Zones</p>
-    <p class="mt-2 text-2xl font-extrabold text-ldg-gold">{{ stats.active_zones }}</p>
-    <p class="mt-1 text-xs text-slate-500">{{ stats.total_trips }} total trips</p>
+
+  <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-ldg-navy p-5 shadow-sm ldg-card-hover">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Free Drivers</p>
+        <p class="mt-2 text-3xl font-extrabold text-ldg-navy">{{ stats.free_drivers }}</p>
+      </div>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-50 text-ldg-navy">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      </span>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">Ready for auto-assignment</p>
   </div>
-  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm ldg-card-hover">
-    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Attention Needed</p>
-    <p class="mt-2 text-2xl font-extrabold text-ldg-rust">{{ stats.maintenance_vehicles|add:stats.pending_trips }}</p>
-    <p class="mt-1 text-xs text-slate-500">{{ stats.maintenance_vehicles }} maintenance, {{ stats.pending_trips }} pending</p>
+
+  <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-ldg-rust p-5 shadow-sm ldg-card-hover">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">In Maintenance</p>
+        <p class="mt-2 text-3xl font-extrabold text-ldg-rust">{{ stats.maintenance_cars }}</p>
+      </div>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-ldg-rust-soft text-ldg-rust">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+        </svg>
+      </span>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">{{ stats.pending_trips }} pending booking{{ stats.pending_trips|pluralize }}</p>
   </div>
 </div>
 
-<!-- Recent Trips & Quick Fleet Snapshot -->
+<!-- Which Driver Has Which Car + Free Drivers -->
 <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
   <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-    <div class="flex items-center justify-between gap-3 mb-4">
-      <h2 class="text-lg font-bold text-slate-900">Recent Trips</h2>
-      <a href="{% url 'web_admin_trips' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Manage all &rarr;</a>
+    <div class="flex items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-ldg-gold-soft text-ldg-gold inline-flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <h2 class="text-lg font-bold text-slate-900">Cars Currently With Drivers</h2>
+      </div>
+      <a href="{% url 'web_admin_fleet' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Full fleet &rarr;</a>
     </div>
     <div class="overflow-x-auto">
       <table class="min-w-full text-left text-sm">
-        <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+        <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50/70">
           <tr>
-            <th class="py-2.5 pr-4">Trip</th>
-            <th class="py-2.5 pr-4">Route</th>
-            <th class="py-2.5 pr-4">Driver</th>
-            <th class="py-2.5">Status</th>
+            <th class="py-2.5 px-3 rounded-l-lg">Car</th>
+            <th class="py-2.5 px-3">Plate</th>
+            <th class="py-2.5 px-3">Driver</th>
+            <th class="py-2.5 px-3 rounded-r-lg">Status</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
-          {% for trip in recent_trips %}
-          <tr>
-            <td class="py-3 pr-4 font-semibold text-slate-900">{{ trip.id }}</td>
-            <td class="py-3 pr-4 text-slate-700">{{ trip.route }}</td>
-            <td class="py-3 pr-4 text-slate-600">{{ trip.driver }}</td>
-            <td class="py-3">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if trip.status == 'Pending' %}bg-ldg-rust-soft text-ldg-rust{% elif trip.status == 'En Route' %}bg-ldg-gold-soft text-ldg-gold{% else %}bg-emerald-50 text-ldg-navy{% endif %}">
-                {{ trip.status }}
+          {% for v in on_trip_cars %}
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3.5 px-3 font-semibold text-slate-900">{{ v.model }}</td>
+            <td class="py-3.5 px-3 font-mono text-xs text-slate-600">{{ v.plate }}</td>
+            <td class="py-3.5 px-3 font-medium text-ldg-navy">
+              {% if v.assigned_driver %}{{ v.assigned_driver.name }}{% else %}Unassigned{% endif %}
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-gold-soft text-ldg-gold">
+                <span class="w-1.5 h-1.5 rounded-full bg-ldg-gold"></span>
+                On Trip
               </span>
             </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="py-6 text-center text-slate-500">No cars are currently out on a trip.</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -63,24 +116,100 @@
     </div>
   </div>
 
-  <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-    <div class="flex items-center justify-between gap-3 mb-4">
-      <h2 class="text-lg font-bold text-slate-900">Fleet Snapshot</h2>
-      <a href="{% url 'web_admin_fleet' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Open registry &rarr;</a>
-    </div>
-    <ul class="space-y-3">
-      {% for v in fleet_preview %}
-      <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-        <div>
-          <p class="text-sm font-semibold text-slate-900">{{ v.model }}</p>
-          <p class="text-xs text-slate-500">{{ v.plate }} &middot; {{ v.category }}</p>
+  <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <div>
+      <div class="flex items-center justify-between gap-3 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-emerald-50 text-ldg-navy inline-flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <h2 class="text-lg font-bold text-slate-900">Free Drivers (Ready)</h2>
         </div>
-        <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Active' %}bg-emerald-50 text-ldg-navy{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
-          {{ v.status }}
-        </span>
-      </li>
-      {% endfor %}
-    </ul>
+        <a href="{% url 'web_admin_staff' %}" class="text-xs font-semibold text-ldg-navy hover:underline">Manage &rarr;</a>
+      </div>
+      <ul class="space-y-2.5">
+        {% for d in free_drivers %}
+        <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-ldg-navy/40 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-ldg-navy text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
+              {{ d.name|slice:":1" }}
+            </span>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">{{ d.name }}</p>
+              <p class="text-xs text-slate-500">{{ d.city }} &middot; {{ d.role }}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-ldg-navy border border-ldg-navy/15">Free</span>
+        </li>
+        {% empty %}
+        <li class="text-sm text-slate-500">No free drivers right now.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="pt-4 border-t border-slate-200">
+      <div class="flex items-center gap-2 mb-2.5">
+        <span class="w-2 h-2 rounded-full bg-ldg-rust"></span>
+        <h3 class="text-sm font-bold text-ldg-rust">Maintenance Cars ({{ stats.maintenance_cars }})</h3>
+      </div>
+      <ul class="space-y-2">
+        {% for m in maintenance_cars %}
+        <li class="flex items-center justify-between text-xs p-3 rounded-xl bg-ldg-rust-soft border border-ldg-rust/20 text-ldg-rust-dark">
+          <span class="font-semibold">{{ m.model }} ({{ m.plate }})</span>
+          <span class="font-semibold">Maintenance</span>
+        </li>
+        {% empty %}
+        <li class="text-xs text-slate-500">No cars in maintenance.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <div class="flex items-center justify-between gap-3 mb-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg bg-ldg-navy/10 text-ldg-navy inline-flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+      </span>
+      <h2 class="text-lg font-bold text-slate-900">Recent Auto-Assigned Bookings</h2>
+    </div>
+    <a href="{% url 'web_admin_trips' %}" class="text-xs font-semibold text-ldg-navy hover:underline">All bookings &rarr;</a>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50/70">
+        <tr>
+          <th class="py-2.5 px-3 rounded-l-lg">Trip</th>
+          <th class="py-2.5 px-3">Customer</th>
+          <th class="py-2.5 px-3">Hub</th>
+          <th class="py-2.5 px-3">Assigned Car</th>
+          <th class="py-2.5 px-3">Driver</th>
+          <th class="py-2.5 px-3 rounded-r-lg">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for trip in recent_trips %}
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3.5 px-3 font-semibold text-slate-900">{{ trip.code }}</td>
+          <td class="py-3.5 px-3 text-slate-700">{{ trip.customer_name }}</td>
+          <td class="py-3.5 px-3 text-slate-600">{{ trip.pickup_hub }}</td>
+          <td class="py-3.5 px-3 text-slate-700">{% if trip.vehicle %}{{ trip.vehicle.model }} ({{ trip.vehicle.plate }}){% else %}&mdash;{% endif %}</td>
+          <td class="py-3.5 px-3 font-medium text-ldg-navy">{% if trip.driver %}{{ trip.driver.name }}{% else %}Unassigned{% endif %}</td>
+          <td class="py-3.5 px-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if trip.status == 'Pending' %}bg-ldg-rust-soft text-ldg-rust{% elif trip.status == 'En Route' %}bg-ldg-gold-soft text-ldg-gold{% elif trip.status == 'Completed' %}bg-slate-100 text-slate-600{% else %}bg-emerald-50 text-ldg-navy{% endif %}">
+              {{ trip.status }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </div>
 {% endblock %}

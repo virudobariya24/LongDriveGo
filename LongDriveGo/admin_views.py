@@ -1,88 +1,54 @@
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
-DEFAULT_FLEET = [
-    {"id": "LDG-V01", "model": "Toyota Innova Crysta", "category": "Highway SUV", "plate": "KA-01-MG-4421", "status": "Active"},
-    {"id": "LDG-V02", "model": "Honda City ZX", "category": "Executive Sedan", "plate": "MH-12-PQ-8810", "status": "Active"},
-    {"id": "LDG-V03", "model": "Force Urbania", "category": "Tourer Van", "plate": "DL-04-AB-1904", "status": "Maintenance"},
-    {"id": "LDG-V04", "model": "Maruti Ciaz Alpha", "category": "Executive Sedan", "plate": "TN-09-CD-5520", "status": "Active"},
-]
+from fleet.models import Booking, Driver, PricingCorridor, Vehicle
+from fleet.services import complete_booking_and_release, ensure_seed_data
 
-DEFAULT_STAFF = [
-    {"id": "STF-101", "name": "Rajesh Sharma", "role": "Senior Driver", "city": "Delhi", "status": "On Duty"},
-    {"id": "STF-102", "name": "Ananya Nair", "role": "Dispatch Lead", "city": "Bengaluru", "status": "On Duty"},
-    {"id": "STF-103", "name": "Vikram Patel", "role": "Senior Driver", "city": "Pune", "status": "Off Duty"},
-    {"id": "STF-104", "name": "Karthik Rao", "role": "Fleet Inspector", "city": "Chennai", "status": "On Duty"},
-]
-
-DEFAULT_TRIPS = [
-    {"id": "TRP-402", "route": "Bengaluru -> Mysuru", "passenger": "Aarav Mehta", "driver": "Ananya Nair", "fare": 3200, "status": "Confirmed"},
-    {"id": "TRP-403", "route": "Delhi -> Jaipur", "passenger": "Priya Verma", "driver": "Rajesh Sharma", "fare": 5400, "status": "En Route"},
-    {"id": "TRP-404", "route": "Chennai -> Puducherry", "passenger": "Suresh Iyer", "driver": "Unassigned", "fare": 2900, "status": "Pending"},
-]
-
-DEFAULT_PRICING = [
-    {"id": "ZON-01", "corridor": "Bengaluru <-> Mysuru", "base_fare": 2800, "per_km": 18, "active": True},
-    {"id": "ZON-02", "corridor": "Delhi <-> Jaipur", "base_fare": 4900, "per_km": 20, "active": True},
-    {"id": "ZON-03", "corridor": "Pune <-> Mumbai", "base_fare": 2600, "per_km": 19, "active": True},
-]
 
 DEFAULT_SETTINGS = {
     "brand_name": "LongDriveGo",
     "support_email": "support@longdrivego.com",
-    "support_phone": "+91 80 4123 9000",
+    "support_phone": "+91 90004 78478",
     "auto_assign": True,
     "maintenance_mode": False,
 }
 
 
-def _ensure_admin_state(request):
-    """Initialize session-backed admin data on first visit."""
-    if "ldg_fleet" not in request.session:
-        request.session["ldg_fleet"] = [dict(item) for item in DEFAULT_FLEET]
-    if "ldg_staff" not in request.session:
-        request.session["ldg_staff"] = [dict(item) for item in DEFAULT_STAFF]
-    if "ldg_trips" not in request.session:
-        request.session["ldg_trips"] = [dict(item) for item in DEFAULT_TRIPS]
-    if "ldg_pricing" not in request.session:
-        request.session["ldg_pricing"] = [dict(item) for item in DEFAULT_PRICING]
-    if "ldg_settings" not in request.session:
-        request.session["ldg_settings"] = dict(DEFAULT_SETTINGS)
-
-
 def admin_overview(request):
-    _ensure_admin_state(request)
-    fleet = request.session["ldg_fleet"]
-    staff = request.session["ldg_staff"]
-    trips = request.session["ldg_trips"]
-    pricing = request.session["ldg_pricing"]
+    ensure_seed_data()
+    fleet = Vehicle.objects.select_related("assigned_driver").all()
+    drivers = Driver.objects.select_related("current_vehicle").all()
+    trips = Booking.objects.select_related("vehicle", "driver").all()
 
-    active_vehicles = sum(1 for v in fleet if v["status"] == "Active")
-    maintenance_vehicles = sum(1 for v in fleet if v["status"] == "Maintenance")
-    on_duty_staff = sum(1 for s in staff if s["status"] == "On Duty")
-    pending_trips = sum(1 for t in trips if t["status"] == "Pending")
+    available_cars = [v for v in fleet if v.status == Vehicle.STATUS_AVAILABLE]
+    on_trip_cars = [v for v in fleet if v.status == Vehicle.STATUS_ON_TRIP]
+    maintenance_cars = [v for v in fleet if v.status == Vehicle.STATUS_MAINTENANCE]
+    free_drivers = [d for d in drivers if d.status == Driver.STATUS_FREE]
+    on_trip_drivers = [d for d in drivers if d.status == Driver.STATUS_ON_TRIP]
+    pending_trips = [t for t in trips if t.status == Booking.STATUS_PENDING]
 
     context = {
         "active_tab": "overview",
         "stats": {
-            "total_fleet": len(fleet),
-            "active_vehicles": active_vehicles,
-            "maintenance_vehicles": maintenance_vehicles,
-            "total_staff": len(staff),
-            "on_duty_staff": on_duty_staff,
-            "total_trips": len(trips),
-            "pending_trips": pending_trips,
-            "active_zones": sum(1 for z in pricing if z["active"]),
+            "total_fleet": fleet.count(),
+            "available_cars": len(available_cars),
+            "on_trip_cars": len(on_trip_cars),
+            "maintenance_cars": len(maintenance_cars),
+            "total_drivers": drivers.count(),
+            "free_drivers": len(free_drivers),
+            "on_trip_drivers": len(on_trip_drivers),
+            "pending_trips": len(pending_trips),
         },
-        "recent_trips": trips[:5],
-        "fleet_preview": fleet[:4],
+        "on_trip_cars": on_trip_cars,
+        "free_drivers": free_drivers,
+        "maintenance_cars": maintenance_cars,
+        "recent_trips": trips[:6],
     }
     return render(request, "web_admin/dashboard.html", context)
 
 
 def admin_fleet(request):
-    _ensure_admin_state(request)
-    fleet = request.session["ldg_fleet"]
+    ensure_seed_data()
 
     if request.method == "POST":
         action = request.POST.get("action")
@@ -91,48 +57,67 @@ def admin_fleet(request):
             category = request.POST.get("category", "Executive Sedan").strip()
             plate = request.POST.get("plate", "").strip().upper()
             if model and plate:
-                next_num = len(fleet) + 1
-                fleet.insert(0, {
-                    "id": f"LDG-V{next_num:02d}",
-                    "model": model,
-                    "category": category,
-                    "plate": plate,
-                    "status": "Active",
-                })
-                request.session.modified = True
-                messages.success(request, f"Vehicle {model} ({plate}) added to fleet.")
+                if Vehicle.objects.filter(plate=plate).exists():
+                    messages.error(request, f"Plate {plate} is already registered.")
+                else:
+                    next_num = Vehicle.objects.count() + 1
+                    code = f"LDG-V{next_num:02d}"
+                    while Vehicle.objects.filter(code=code).exists():
+                        next_num += 1
+                        code = f"LDG-V{next_num:02d}"
+                    Vehicle.objects.create(
+                        code=code,
+                        model=model,
+                        category=category,
+                        plate=plate,
+                        daily_rate=Vehicle.CATEGORY_RATES.get(category, 2499),
+                        status=Vehicle.STATUS_AVAILABLE,
+                    )
+                    messages.success(request, f"Vehicle {model} ({plate}) added as Available.")
             else:
                 messages.error(request, "Please provide both vehicle model and plate number.")
         elif action == "toggle":
-            vid = request.POST.get("vehicle_id")
-            for vehicle in fleet:
-                if vehicle["id"] == vid:
-                    vehicle["status"] = "Maintenance" if vehicle["status"] == "Active" else "Active"
-                    request.session.modified = True
-                    messages.success(request, f"Updated {vehicle['id']} status to {vehicle['status']}.")
-                    break
+            vehicle = get_object_or_404(Vehicle, code=request.POST.get("vehicle_id"))
+            if vehicle.status == Vehicle.STATUS_ON_TRIP:
+                messages.warning(request, f"{vehicle.code} is currently On Trip. Complete the trip first.")
+            else:
+                vehicle.status = (
+                    Vehicle.STATUS_MAINTENANCE
+                    if vehicle.status == Vehicle.STATUS_AVAILABLE
+                    else Vehicle.STATUS_AVAILABLE
+                )
+                vehicle.save(update_fields=["status"])
+                messages.success(request, f"Updated {vehicle.code} status to {vehicle.status}.")
         elif action == "delete":
-            vid = request.POST.get("vehicle_id")
-            request.session["ldg_fleet"] = [v for v in fleet if v["id"] != vid]
-            request.session.modified = True
-            messages.success(request, f"Removed vehicle {vid}.")
+            vehicle = get_object_or_404(Vehicle, code=request.POST.get("vehicle_id"))
+            if vehicle.status == Vehicle.STATUS_ON_TRIP:
+                messages.warning(request, f"Cannot remove {vehicle.code} while On Trip.")
+            else:
+                code = vehicle.code
+                vehicle.delete()
+                messages.success(request, f"Removed vehicle {code}.")
         return redirect("web_admin_fleet")
 
     query = request.GET.get("q", "").strip().lower()
-    filtered = [
-        v for v in fleet
-        if not query or query in v["model"].lower() or query in v["plate"].lower() or query in v["category"].lower()
-    ]
+    status_filter = request.GET.get("status", "All")
+    fleet = Vehicle.objects.select_related("assigned_driver").all()
+    if status_filter != "All":
+        fleet = fleet.filter(status=status_filter)
+    if query:
+        fleet = [
+            v for v in fleet
+            if query in v.model.lower() or query in v.plate.lower() or query in v.category.lower()
+        ]
     return render(request, "web_admin/fleet.html", {
         "active_tab": "fleet",
-        "fleet": filtered,
+        "fleet": fleet,
         "query": request.GET.get("q", ""),
+        "status_filter": status_filter,
     })
 
 
 def admin_staff(request):
-    _ensure_admin_state(request)
-    staff = request.session["ldg_staff"]
+    ensure_seed_data()
 
     if request.method == "POST":
         action = request.POST.get("action")
@@ -141,28 +126,30 @@ def admin_staff(request):
             role = request.POST.get("role", "Senior Driver").strip()
             city = request.POST.get("city", "").strip()
             if name and city:
-                next_num = 101 + len(staff)
-                staff.insert(0, {
-                    "id": f"STF-{next_num}",
-                    "name": name,
-                    "role": role,
-                    "city": city,
-                    "status": "On Duty",
-                })
-                request.session.modified = True
-                messages.success(request, f"Added {name} to staff directory.")
+                next_num = 101 + Driver.objects.count()
+                code = f"STF-{next_num}"
+                while Driver.objects.filter(code=code).exists():
+                    next_num += 1
+                    code = f"STF-{next_num}"
+                Driver.objects.create(code=code, name=name, role=role, city=city, status=Driver.STATUS_FREE)
+                messages.success(request, f"Added {name} as Free driver.")
             else:
                 messages.error(request, "Please provide both name and city.")
         elif action == "toggle":
-            sid = request.POST.get("staff_id")
-            for member in staff:
-                if member["id"] == sid:
-                    member["status"] = "Off Duty" if member["status"] == "On Duty" else "On Duty"
-                    request.session.modified = True
-                    messages.success(request, f"{member['name']} is now {member['status']}.")
-                    break
+            driver = get_object_or_404(Driver, code=request.POST.get("staff_id"))
+            if driver.status == Driver.STATUS_ON_TRIP:
+                messages.warning(request, f"{driver.name} is currently On Trip.")
+            else:
+                driver.status = (
+                    Driver.STATUS_OFF_DUTY
+                    if driver.status == Driver.STATUS_FREE
+                    else Driver.STATUS_FREE
+                )
+                driver.save(update_fields=["status"])
+                messages.success(request, f"{driver.name} is now {driver.status}.")
         return redirect("web_admin_staff")
 
+    staff = Driver.objects.select_related("current_vehicle").all()
     return render(request, "web_admin/staff.html", {
         "active_tab": "staff",
         "staff": staff,
@@ -170,38 +157,37 @@ def admin_staff(request):
 
 
 def admin_trips(request):
-    _ensure_admin_state(request)
-    trips = request.session["ldg_trips"]
-    staff = request.session["ldg_staff"]
+    ensure_seed_data()
 
     if request.method == "POST":
-        tid = request.POST.get("trip_id")
-        new_status = request.POST.get("status")
-        driver = request.POST.get("driver")
-        for trip in trips:
-            if trip["id"] == tid:
-                if new_status:
-                    trip["status"] = new_status
-                if driver:
-                    trip["driver"] = driver
-                request.session.modified = True
-                messages.success(request, f"Updated trip {tid}.")
-                break
+        action = request.POST.get("action", "update")
+        trip = get_object_or_404(Booking, code=request.POST.get("trip_id"))
+
+        if action == "complete":
+            complete_booking_and_release(trip)
+            messages.success(request, f"Trip {trip.code} completed. Car & driver are now Free/Available.")
+        else:
+            new_status = request.POST.get("status")
+            if new_status:
+                trip.status = new_status
+                trip.save(update_fields=["status"])
+                messages.success(request, f"Updated trip {trip.code} to {new_status}.")
         return redirect("web_admin_trips")
 
     status_filter = request.GET.get("status", "All")
-    filtered = trips if status_filter == "All" else [t for t in trips if t["status"] == status_filter]
+    trips = Booking.objects.select_related("vehicle", "driver").all()
+    if status_filter != "All":
+        trips = trips.filter(status=status_filter)
+
     return render(request, "web_admin/trips.html", {
         "active_tab": "trips",
-        "trips": filtered,
+        "trips": trips,
         "status_filter": status_filter,
-        "drivers": [s["name"] for s in staff],
     })
 
 
 def admin_pricing(request):
-    _ensure_admin_state(request)
-    pricing = request.session["ldg_pricing"]
+    ensure_seed_data()
 
     if request.method == "POST":
         action = request.POST.get("action")
@@ -210,35 +196,33 @@ def admin_pricing(request):
             base_fare = request.POST.get("base_fare", "0").strip()
             per_km = request.POST.get("per_km", "0").strip()
             if corridor and base_fare.isdigit() and per_km.isdigit():
-                pricing.insert(0, {
-                    "id": f"ZON-{len(pricing) + 1:02d}",
-                    "corridor": corridor,
-                    "base_fare": int(base_fare),
-                    "per_km": int(per_km),
-                    "active": True,
-                })
-                request.session.modified = True
+                next_num = PricingCorridor.objects.count() + 1
+                PricingCorridor.objects.create(
+                    code=f"ZON-{next_num:02d}",
+                    corridor=corridor,
+                    base_fare=int(base_fare),
+                    per_km=int(per_km),
+                    active=True,
+                )
                 messages.success(request, f"Added corridor {corridor}.")
             else:
                 messages.error(request, "Enter a corridor name and valid numeric fares.")
         elif action == "toggle":
-            zid = request.POST.get("zone_id")
-            for zone in pricing:
-                if zone["id"] == zid:
-                    zone["active"] = not zone["active"]
-                    request.session.modified = True
-                    messages.success(request, f"Updated {zone['corridor']} availability.")
-                    break
+            zone = get_object_or_404(PricingCorridor, code=request.POST.get("zone_id"))
+            zone.active = not zone.active
+            zone.save(update_fields=["active"])
+            messages.success(request, f"Updated {zone.corridor} availability.")
         return redirect("web_admin_pricing")
 
     return render(request, "web_admin/pricing.html", {
         "active_tab": "pricing",
-        "pricing": pricing,
+        "pricing": PricingCorridor.objects.all(),
     })
 
 
 def admin_settings(request):
-    _ensure_admin_state(request)
+    if "ldg_settings" not in request.session:
+        request.session["ldg_settings"] = dict(DEFAULT_SETTINGS)
     cfg = request.session["ldg_settings"]
 
     if request.method == "POST":

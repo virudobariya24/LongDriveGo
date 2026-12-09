@@ -1,74 +1,198 @@
 {% extends 'shared_ui/base.html' %}
 
-{% block title %}LongDriveGo — Intercity Travel &amp; Fleet Platform{% endblock %}
+{% block title %}LongDriveGo — Unlimited Kilometres &amp; Zero Deposit{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="relative overflow-hidden bg-gradient-to-br from-ldg-navy via-ldg-navy-dark to-slate-900 text-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Hero Banner + Quick Quote Widget -->
+<section id="top" class="relative overflow-hidden bg-gradient-to-br from-ldg-navy via-ldg-navy-dark to-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Hero Copy -->
       <div class="lg:col-span-7 space-y-6 ldg-animate-enter">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold/20 text-ldg-gold-light border border-ldg-gold/40">
-          LongDriveGo Platform
-        </span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ldg-gold/25 text-ldg-gold-light border border-ldg-gold/50">
+          <span class="w-2 h-2 rounded-full bg-ldg-gold-light ldg-live-dot"></span>
+          <span>Unlimited Kilometres &amp; Zero Deposit</span>
+        </div>
+
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-          Long-distance travel built for comfort, clarity, and control.
+          Drive Without Limits.
+          <span class="block text-ldg-gold-light mt-1">Unlimited Kilometres &amp; Zero Deposit.</span>
         </h1>
+
         <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
-          Book verified intercity rides, coordinate fleet dispatch, and manage operations from one unified, responsive web architecture.
+          Pick up your sanitized, highway-ready car from any LongDriveGo hub with transparent daily pricing, zero security deposit, and 24/7 roadside assistance.
         </p>
+
+        <!-- Key Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+            <p class="text-sm font-bold text-white">Unlimited km</p>
+            <p class="text-xs text-emerald-100/80">No per-km caps or surprises</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+            <p class="text-sm font-bold text-ldg-gold-light">&#8377;0 Deposit</p>
+            <p class="text-xs text-emerald-100/80">Keep your cash for the trip</p>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+            <p class="text-sm font-bold text-white">Instant Hub Pickup</p>
+            <p class="text-xs text-emerald-100/80">7+ major city &amp; airport hubs</p>
+          </div>
+        </div>
+
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <a href="#quick-estimate"
-             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white shadow-lg transition-colors">
-            Plan Your Route
+          <a href="#categories"
+             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white shadow-lg ldg-btn-press">
+            Explore Car Categories
           </a>
-          <a href="#features"
-             class="inline-flex justify-center items-center px-6 py-3 rounded-xl font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors">
-            Explore Services
+          <a href="tel:+919000478478"
+             class="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 ldg-btn-press">
+            <span>Call +91 90004 78478</span>
           </a>
         </div>
       </div>
 
-      <!-- Responsive Quick Booking Card -->
-      <div id="quick-estimate" class="lg:col-span-5 ldg-animate-enter ldg-stagger-1">
-        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-200 ldg-card-hover">
-          <div class="flex items-center justify-between mb-5">
-            <h2 class="text-lg font-bold text-ldg-navy">Quick Route Estimate</h2>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-rust-soft text-ldg-rust">
+      <!-- Quick Quote Widget -->
+      <div id="quick-quote" class="lg:col-span-5 ldg-animate-enter ldg-stagger-1">
+        <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-5 sm:p-7 border border-slate-200 ldg-card-hover">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-ldg-navy">Quick Quote Widget</h2>
+              <p class="text-xs text-slate-500">Instant estimate &middot; Unlimited km &amp; &#8377;0 deposit</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ldg-rust-soft text-ldg-rust shrink-0">
               <span class="w-2 h-2 rounded-full bg-ldg-rust ldg-live-dot"></span>
-              Live Preview
+              Instant
             </span>
           </div>
-          <form class="space-y-4" onsubmit="event.preventDefault();">
-            <div>
-              <label for="pickup" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Pickup City</label>
-              <input id="pickup" type="text" placeholder="e.g., Bengaluru"
-                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
-            </div>
-            <div>
-              <label for="dropoff" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Destination City</label>
-              <input id="dropoff" type="text" placeholder="e.g., Mysuru"
-                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
-            </div>
+
+          <form id="quick-quote-form" method="post" action="{% url 'public_home' %}" class="space-y-4">
+            {% csrf_token %}
+            {% if booking_result %}
+              <div class="rounded-xl p-3.5 text-xs border {% if booking_result.assigned %}bg-emerald-50 border-ldg-navy/30 text-ldg-navy{% else %}bg-ldg-gold-soft border-ldg-gold/40 text-ldg-gold{% endif %}">
+                {% if booking_result.assigned %}
+                  <p class="font-bold">Booking {{ booking_result.code }} Confirmed &amp; Auto-Assigned!</p>
+                  <p class="mt-1">Car: <span class="font-semibold">{{ booking_result.vehicle }}</span></p>
+                  <p>Driver: <span class="font-semibold">{{ booking_result.driver }}</span> &middot; Hub: {{ booking_result.pickup_hub }}</p>
+                {% else %}
+                  <p class="font-bold">Booking {{ booking_result.code }} Queued (Pending)</p>
+                  <p class="mt-1">All matching cars or drivers are currently busy. Admin will assign one shortly.</p>
+                {% endif %}
+              </div>
+            {% endif %}
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="trip-date" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Date</label>
-                <input id="trip-date" type="date"
+                <label for="quote-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Your Name
+                </label>
+                <input id="quote-name" name="customer_name" type="text" required placeholder="e.g., Meet Patel"
                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
               </div>
               <div>
-                <label for="cabin" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Vehicle</label>
-                <select id="cabin"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
-                  <option>Executive Sedan</option>
-                  <option>Highway SUV</option>
-                  <option>Tourer Van</option>
-                </select>
+                <label for="quote-phone" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Phone Number
+                </label>
+                <input id="quote-phone" name="customer_phone" type="tel" required placeholder="+91 98765 43210"
+                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
               </div>
             </div>
+
+            <div>
+              <label for="quote-hub" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                Pickup Hub (Gujarat)
+              </label>
+              <select id="quote-hub" name="pickup_hub"
+                      class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+                <option value="Ahmedabad">Ahmedabad (Airport / SG Highway)</option>
+                <option value="Amreli">Amreli</option>
+                <option value="Anand">Anand</option>
+                <option value="Aravalli (Modasa)">Aravalli (Modasa)</option>
+                <option value="Banaskantha (Palanpur)">Banaskantha (Palanpur)</option>
+                <option value="Bharuch">Bharuch</option>
+                <option value="Bhavnagar">Bhavnagar</option>
+                <option value="Botad">Botad</option>
+                <option value="Chhota Udaipur">Chhota Udaipur</option>
+                <option value="Dahod">Dahod</option>
+                <option value="Dang (Ahwa)">Dang (Ahwa)</option>
+                <option value="Devbhumi Dwarka">Devbhumi Dwarka</option>
+                <option value="Gandhinagar">Gandhinagar</option>
+                <option value="Gir Somnath (Veraval)">Gir Somnath (Veraval)</option>
+                <option value="Jamnagar">Jamnagar</option>
+                <option value="Junagadh">Junagadh</option>
+                <option value="Kheda (Nadiad)">Kheda (Nadiad)</option>
+                <option value="Kutch (Bhuj)">Kutch (Bhuj)</option>
+                <option value="Mahisagar (Lunawada)">Mahisagar (Lunawada)</option>
+                <option value="Mehsana">Mehsana</option>
+                <option value="Morbi">Morbi</option>
+                <option value="Narmada (Rajpipla)">Narmada (Rajpipla)</option>
+                <option value="Navsari">Navsari</option>
+                <option value="Panchmahal (Godhra)">Panchmahal (Godhra)</option>
+                <option value="Patan">Patan</option>
+                <option value="Porbandar">Porbandar</option>
+                <option value="Rajkot">Rajkot</option>
+                <option value="Sabarkantha (Himmatnagar)">Sabarkantha (Himmatnagar)</option>
+                <option value="Surat">Surat</option>
+                <option value="Surendranagar">Surendranagar</option>
+                <option value="Tapi (Vyara)">Tapi (Vyara)</option>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Valsad">Valsad</option>
+                <option value="__other__">Other (Enter Manually)</option>
+              </select>
+            </div>
+
+            <div id="quote-hub-other-wrap" class="hidden">
+              <label for="quote-hub-other" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                Custom Pickup City / Hub
+              </label>
+              <input id="quote-hub-other" name="pickup_hub_other" type="text" placeholder="Enter your pickup city or area..."
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="quote-category" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Car Category
+                </label>
+                <select id="quote-category" name="category"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+                  <option value="1899" data-label="Compact Hatchback">Compact Hatchback (&#8377;1,899/day)</option>
+                  <option value="2499" data-label="Executive Sedan" selected>Executive Sedan (&#8377;2,499/day)</option>
+                  <option value="3299" data-label="Highway SUV">Highway SUV (&#8377;3,299/day)</option>
+                  <option value="4499" data-label="Tourer Van">Tourer Van (&#8377;4,499/day)</option>
+                </select>
+              </div>
+              <div>
+                <label for="quote-days" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Rental Days
+                </label>
+                <input id="quote-days" name="days" type="number" min="1" max="30" value="3"
+                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+              </div>
+            </div>
+
+            <div>
+              <label for="quote-date" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                Pickup Date
+              </label>
+              <input id="quote-date" name="pickup_date" type="date"
+                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+            </div>
+
+            <!-- Live Quote Output -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimated Total</p>
+                <p id="quote-summary" class="text-xs text-slate-600 mt-0.5">Executive Sedan &middot; 3 days &middot; Unlimited km</p>
+              </div>
+              <div class="text-right">
+                <p id="quote-total" class="text-xl sm:text-2xl font-extrabold text-ldg-navy">&#8377;7,497</p>
+                <p class="text-[11px] font-semibold text-ldg-gold">&#8377;0 Deposit</p>
+              </div>
+            </div>
+
             <button type="submit"
-                    class="w-full py-3 rounded-xl font-semibold text-sm bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
-              Check Availability
+                    class="w-full py-3 rounded-xl font-semibold text-sm bg-ldg-navy hover:bg-ldg-navy-dark text-white shadow-sm ldg-btn-press">
+              Book Now &amp; Auto-Assign Car
             </button>
           </form>
         </div>
@@ -77,38 +201,195 @@
   </div>
 </section>
 
-<!-- Services Section -->
-<section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-  <div class="text-center max-w-2xl mx-auto mb-10">
-    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Built for Intercity Travel</h2>
-    <p class="mt-2 text-sm sm:text-base text-slate-600">
-      Reliable vehicles, transparent pricing, and 24/7 route support for every long-distance journey.
-    </p>
+<!-- Car Category Teaser Cards -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-ldg-gold">Fleet Lineup</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Choose Your Car Category</h2>
+      <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
+        Every category includes <span class="font-semibold text-ldg-navy">Unlimited Kilometres &amp; Zero Deposit</span>.
+      </p>
+    </div>
+    <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold-soft text-ldg-gold border border-ldg-gold/30">
+      All-Inclusive Daily Rates
+    </span>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-1">
-      <div class="w-10 h-10 rounded-xl bg-ldg-navy/10 text-ldg-navy flex items-center justify-center font-bold mb-4">
-        01
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Category 1 -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm ldg-card-hover ldg-animate-enter flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ldg-navy/10 text-ldg-navy">Hatchback</span>
+          <span class="text-xs font-semibold text-ldg-gold">5 Seats</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Compact Hatchback</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Agile city-to-highway drive with great fuel efficiency and easy parking.</p>
+        <p class="mt-4 text-2xl font-extrabold text-ldg-navy">&#8377;1,899<span class="text-xs font-medium text-slate-500">/day</span></p>
+        <p class="mt-1 text-xs font-medium text-ldg-rust">Unlimited km &middot; &#8377;0 Deposit</p>
       </div>
-      <h3 class="text-lg font-bold text-slate-900">Executive Fleet</h3>
-      <p class="mt-1.5 text-sm text-slate-600">Inspected sedans, highway SUVs, and tourer vans ready for long-haul comfort.</p>
+      <button type="button" data-select-category="1899"
+              class="mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-ldg-navy/25 text-ldg-navy hover:bg-ldg-navy hover:text-white transition-colors ldg-btn-press">
+        Select for Quote
+      </button>
+    </article>
+
+    <!-- Category 2 -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-1 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ldg-gold-soft text-ldg-gold">Sedan</span>
+          <span class="text-xs font-semibold text-ldg-gold">5 Seats</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Executive Sedan</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Plush highway comfort, spacious boot, and cruise-ready cabin for long drives.</p>
+        <p class="mt-4 text-2xl font-extrabold text-ldg-navy">&#8377;2,499<span class="text-xs font-medium text-slate-500">/day</span></p>
+        <p class="mt-1 text-xs font-medium text-ldg-rust">Unlimited km &middot; &#8377;0 Deposit</p>
+      </div>
+      <button type="button" data-select-category="2499"
+              class="mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-ldg-navy/25 text-ldg-navy hover:bg-ldg-navy hover:text-white transition-colors ldg-btn-press">
+        Select for Quote
+      </button>
+    </article>
+
+    <!-- Category 3 -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-2 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ldg-navy/10 text-ldg-navy">SUV</span>
+          <span class="text-xs font-semibold text-ldg-gold">7 Seats</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Highway SUV</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Commanding ground clearance and power for hill stations and family road trips.</p>
+        <p class="mt-4 text-2xl font-extrabold text-ldg-navy">&#8377;3,299<span class="text-xs font-medium text-slate-500">/day</span></p>
+        <p class="mt-1 text-xs font-medium text-ldg-rust">Unlimited km &middot; &#8377;0 Deposit</p>
+      </div>
+      <button type="button" data-select-category="3299"
+              class="mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-ldg-navy/25 text-ldg-navy hover:bg-ldg-navy hover:text-white transition-colors ldg-btn-press">
+        Select for Quote
+      </button>
+    </article>
+
+    <!-- Category 4 -->
+    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-3 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ldg-rust-soft text-ldg-rust">Tourer</span>
+          <span class="text-xs font-semibold text-ldg-gold">9 Seats</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Tourer Van</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Extra legroom and luggage space built for group getaways and corporate offsites.</p>
+        <p class="mt-4 text-2xl font-extrabold text-ldg-navy">&#8377;4,499<span class="text-xs font-medium text-slate-500">/day</span></p>
+        <p class="mt-1 text-xs font-medium text-ldg-rust">Unlimited km &middot; &#8377;0 Deposit</p>
+      </div>
+      <button type="button" data-select-category="4499"
+              class="mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-ldg-navy/25 text-ldg-navy hover:bg-ldg-navy hover:text-white transition-colors ldg-btn-press">
+        Select for Quote
+      </button>
+    </article>
+  </div>
+</section>
+
+<!-- Customer Reviews Carousel -->
+<section id="reviews" class="bg-white border-t border-slate-200 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ldg-rust">Verified Travelers</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Customer Reviews</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="review-prev" type="button" aria-label="Previous review"
+                class="p-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-ldg-navy hover:text-white hover:border-ldg-navy transition-colors ldg-btn-press">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="review-next" type="button" aria-label="Next review"
+                class="p-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-ldg-navy hover:text-white hover:border-ldg-navy transition-colors ldg-btn-press">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-2">
-      <div class="w-10 h-10 rounded-xl bg-ldg-gold-soft text-ldg-gold flex items-center justify-center font-bold mb-4">
-        02
+    <!-- Carousel Viewport -->
+    <div class="overflow-hidden rounded-2xl">
+      <div id="reviews-track" class="flex transition-transform duration-500 ease-out">
+        <!-- Slide 1 -->
+        <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 gap-6 p-1">
+          <blockquote class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-1 text-ldg-gold text-sm font-bold mb-3" aria-label="5 out of 5 stars">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                "Zero deposit made booking effortless, and unlimited kilometres meant we could take detours through Coorg without worrying about extra charges."
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
+              <span class="font-bold text-ldg-navy">Aarav Mehta</span>
+              <span class="text-slate-500">Bengaluru Airport Hub &middot; Highway SUV</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-1 text-ldg-gold text-sm font-bold mb-3" aria-label="5 out of 5 stars">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                "Picked up an Executive Sedan from Pune Hinjewadi in under 10 minutes. Spotless car and super responsive phone support on +91 90004 78478."
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
+              <span class="font-bold text-ldg-navy">Priya Deshmukh</span>
+              <span class="text-slate-500">Pune Hinjewadi Hub &middot; Executive Sedan</span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-2 gap-6 p-1">
+          <blockquote class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-1 text-ldg-gold text-sm font-bold mb-3" aria-label="5 out of 5 stars">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                "We booked the Tourer Van for a 5-day family road trip from Delhi Aerocity. Transparent quote, zero deposit, and smooth highway performance."
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
+              <span class="font-bold text-ldg-navy">Rohan Kapoor</span>
+              <span class="text-slate-500">Delhi Aerocity Hub &middot; Tourer Van</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-1 text-ldg-gold text-sm font-bold mb-3" aria-label="5 out of 5 stars">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                "Best weekend rental experience in Chennai. The quick quote matched the final invoice to the rupee—no hidden fees at all."
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
+              <span class="font-bold text-ldg-navy">Divya Krishnan</span>
+              <span class="text-slate-500">Chennai OMR Hub &middot; Compact Hatchback</span>
+            </footer>
+          </blockquote>
+        </div>
       </div>
-      <h3 class="text-lg font-bold text-slate-900">Verified Chauffeurs</h3>
-      <p class="mt-1.5 text-sm text-slate-600">Experienced highway drivers with real-time dispatch monitoring and route support.</p>
     </div>
 
-    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm ldg-card-hover ldg-animate-enter ldg-stagger-3 sm:col-span-2 lg:col-span-1">
-      <div class="w-10 h-10 rounded-xl bg-ldg-rust-soft text-ldg-rust flex items-center justify-center font-bold mb-4">
-        03
-      </div>
-      <h3 class="text-lg font-bold text-slate-900">Clear Route Fares</h3>
-      <p class="mt-1.5 text-sm text-slate-600">Upfront corridor estimates with zero hidden charges from pickup to drop-off.</p>
+    <!-- Carousel Dots -->
+    <div id="review-dots" class="flex items-center justify-center gap-2 mt-6">
+      <button type="button" data-review-dot="0" aria-label="Show reviews slide 1" class="w-6 h-2.5 rounded-full bg-ldg-navy transition-all"></button>
+      <button type="button" data-review-dot="1" aria-label="Show reviews slide 2" class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
     </div>
   </div>
 </section>

@@ -17,10 +17,10 @@ Including another URLconf
 from django.urls import path
 from django.views.generic import RedirectView, TemplateView
 
-from LongDriveGo import admin_views
+from LongDriveGo import admin_views, public_views
 
 urlpatterns = [
-    path('', TemplateView.as_view(template_name='public_website/home.html'), name='public_home'),
+    path('', public_views.public_home, name='public_home'),
     path('public-website/', RedirectView.as_view(pattern_name='public_home', permanent=False)),
     path('user/', TemplateView.as_view(template_name='user_panel/dashboard.html'), name='user_panel'),
     path('user-panel/', RedirectView.as_view(pattern_name='user_panel', permanent=False)),

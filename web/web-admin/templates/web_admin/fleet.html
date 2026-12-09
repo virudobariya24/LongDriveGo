@@ -19,18 +19,19 @@
       <label for="category" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Category</label>
       <select id="category" name="category"
               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
-        <option>Executive Sedan</option>
+        <option>Compact Hatchback</option>
+        <option selected>Executive Sedan</option>
         <option>Highway SUV</option>
         <option>Tourer Van</option>
       </select>
     </div>
     <div>
       <label for="plate" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Plate Number</label>
-      <input id="plate" name="plate" type="text" required placeholder="KA-05-MN-1234"
+      <input id="plate" name="plate" type="text" required placeholder="GJ-01-MN-1234"
              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
     </div>
     <button type="submit"
-            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors ldg-btn-press">
       + Add Vehicle
     </button>
   </form>
@@ -39,7 +40,13 @@
 <!-- Fleet Table -->
 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-    <h2 class="text-lg font-bold text-slate-900">Registered Vehicles</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <h2 class="text-lg font-bold text-slate-900 mr-2">Fleet Status</h2>
+      <a href="?status=All" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'All' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700{% endif %}">All</a>
+      <a href="?status=Available" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'Available' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Available</a>
+      <a href="?status=On+Trip" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'On Trip' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-slate-700{% endif %}">On Trip</a>
+      <a href="?status=Maintenance" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'Maintenance' %}bg-ldg-rust text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Maintenance</a>
+    </div>
     <form method="get" class="flex gap-2">
       <input type="text" name="q" value="{{ query }}" placeholder="Search model or plate..."
              class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
@@ -57,6 +64,7 @@
           <th class="py-3 pr-4">Model</th>
           <th class="py-3 pr-4">Category</th>
           <th class="py-3 pr-4">Plate</th>
+          <th class="py-3 pr-4">Assigned Driver</th>
           <th class="py-3 pr-4">Status</th>
           <th class="py-3 text-right">Actions</th>
         </tr>
@@ -64,37 +72,44 @@
       <tbody class="divide-y divide-slate-100">
         {% for v in fleet %}
         <tr>
-          <td class="py-3.5 pr-4 font-semibold text-slate-900">{{ v.id }}</td>
+          <td class="py-3.5 pr-4 font-semibold text-slate-900">{{ v.code }}</td>
           <td class="py-3.5 pr-4 text-slate-800">{{ v.model }}</td>
           <td class="py-3.5 pr-4 text-slate-600">{{ v.category }}</td>
           <td class="py-3.5 pr-4 font-mono text-xs text-slate-700">{{ v.plate }}</td>
+          <td class="py-3.5 pr-4 font-medium {% if v.assigned_driver %}text-ldg-navy{% else %}text-slate-400{% endif %}">
+            {% if v.assigned_driver %}{{ v.assigned_driver.name }}{% else %}&mdash;{% endif %}
+          </td>
           <td class="py-3.5 pr-4">
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Active' %}bg-emerald-50 text-ldg-navy{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Available' %}bg-emerald-50 text-ldg-navy{% elif v.status == 'On Trip' %}bg-ldg-gold-soft text-ldg-gold{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
               {{ v.status }}
             </span>
           </td>
           <td class="py-3.5 text-right whitespace-nowrap space-x-2">
-            <form method="post" class="inline">
-              {% csrf_token %}
-              <input type="hidden" name="action" value="toggle" />
-              <input type="hidden" name="vehicle_id" value="{{ v.id }}" />
-              <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-ldg-gold-soft text-ldg-gold hover:bg-ldg-gold hover:text-white transition-colors">
-                Toggle Status
-              </button>
-            </form>
-            <form method="post" class="inline">
-              {% csrf_token %}
-              <input type="hidden" name="action" value="delete" />
-              <input type="hidden" name="vehicle_id" value="{{ v.id }}" />
-              <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-ldg-rust-soft text-ldg-rust hover:bg-ldg-rust hover:text-white transition-colors">
-                Remove
-              </button>
-            </form>
+            {% if v.status != 'On Trip' %}
+              <form method="post" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle" />
+                <input type="hidden" name="vehicle_id" value="{{ v.code }}" />
+                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-ldg-gold-soft text-ldg-gold hover:bg-ldg-gold hover:text-white transition-colors">
+                  {% if v.status == 'Available' %}Set Maintenance{% else %}Mark Available{% endif %}
+                </button>
+              </form>
+              <form method="post" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete" />
+                <input type="hidden" name="vehicle_id" value="{{ v.code }}" />
+                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-ldg-rust-soft text-ldg-rust hover:bg-ldg-rust hover:text-white transition-colors">
+                  Remove
+                </button>
+              </form>
+            {% else %}
+              <span class="text-xs text-slate-400">In active trip</span>
+            {% endif %}
           </td>
         </tr>
         {% empty %}
         <tr>
-          <td colspan="6" class="py-6 text-center text-slate-500">No vehicles match your search.</td>
+          <td colspan="7" class="py-6 text-center text-slate-500">No vehicles match your filter.</td>
         </tr>
         {% endfor %}
       </tbody>
