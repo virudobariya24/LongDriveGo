@@ -72,3 +72,30 @@ def public_home(request):
         return redirect("public_home")
 
     return render(request, "public_website/home.html", {"booking_result": booking_result})
+
+
+def vehicle_listing(request):
+    ensure_seed_data()
+    vehicles = Vehicle.objects.all()
+
+    transmission = request.GET.get("transmission", "All").strip()
+    fuel = request.GET.get("fuel", "All").strip()
+    seats = request.GET.get("seats", "All").strip()
+    tariff = request.GET.get("tariff", "daily").strip().lower()
+    if tariff not in ("hourly", "daily"):
+        tariff = "daily"
+
+    if transmission in (Vehicle.TRANSMISSION_MANUAL, Vehicle.TRANSMISSION_AUTO):
+        vehicles = vehicles.filter(transmission=transmission)
+    if fuel in (Vehicle.FUEL_PETROL, Vehicle.FUEL_DIESEL):
+        vehicles = vehicles.filter(fuel_type=fuel)
+    if seats in ("5", "7"):
+        vehicles = vehicles.filter(seats=int(seats))
+
+    return render(request, "public_website/vehicles.html", {
+        "vehicles": vehicles,
+        "selected_transmission": transmission,
+        "selected_fuel": fuel,
+        "selected_seats": seats,
+        "selected_tariff": tariff,
+    })

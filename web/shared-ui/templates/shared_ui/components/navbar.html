@@ -17,10 +17,10 @@
       <!-- Desktop Navigation -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
         {% block header_nav %}
-          <a href="#top" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white">Home</a>
-          <a href="#categories" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Fleet</a>
-          <a href="#quick-quote" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Quick Quote</a>
-          <a href="#reviews" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Reviews</a>
+          <a href="{% url 'public_home' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'public_home' %}bg-white/15 text-white{% else %}text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">Home</a>
+          <a href="{% url 'vehicle_listing' %}" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if request.resolver_match.url_name == 'vehicle_listing' %}bg-white/15 text-white{% else %}text-emerald-100 hover:bg-white/10 hover:text-white{% endif %}">Vehicles</a>
+          <a href="{% url 'public_home' %}#quick-quote" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Quick Quote</a>
+          <a href="{% url 'public_home' %}#reviews" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-colors">Reviews</a>
         {% endblock %}
       </nav>
 
@@ -57,10 +57,10 @@
   <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-ldg-navy-dark">
     <nav aria-label="Mobile Navigation" class="px-4 py-3 space-y-1">
       {% block mobile_nav %}
-        <a href="#top" class="block px-3 py-2.5 rounded-lg text-sm font-medium bg-white/15 text-white">Home</a>
-        <a href="#categories" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Fleet</a>
-        <a href="#quick-quote" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Quick Quote</a>
-        <a href="#reviews" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Reviews</a>
+        <a href="{% url 'public_home' %}" class="block px-3 py-2.5 rounded-lg text-sm font-medium {% if request.resolver_match.url_name == 'public_home' %}bg-white/15 text-white{% else %}text-emerald-100 hover:bg-white/10{% endif %}">Home</a>
+        <a href="{% url 'vehicle_listing' %}" class="block px-3 py-2.5 rounded-lg text-sm font-medium {% if request.resolver_match.url_name == 'vehicle_listing' %}bg-white/15 text-white{% else %}text-emerald-100 hover:bg-white/10{% endif %}">Vehicles</a>
+        <a href="{% url 'public_home' %}#quick-quote" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Quick Quote</a>
+        <a href="{% url 'public_home' %}#reviews" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-100 hover:bg-white/10">Reviews</a>
       {% endblock %}
       <div class="pt-2 border-t border-white/10">
         <a href="tel:+919000478478"

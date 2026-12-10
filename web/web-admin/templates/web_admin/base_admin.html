@@ -17,33 +17,48 @@
   </a>
 
   <a href="{% url 'web_admin_fleet' %}"
-     class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'fleet' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
-    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'fleet' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2M7 17v2m10-2v2M7 12h.01M17 12h.01" />
-      </svg>
+     class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'fleet' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
+    <span class="flex items-center gap-3 min-w-0">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'fleet' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v6a2 2 0 01-2 2M7 17v2m10-2v2M7 12h.01M17 12h.01" />
+        </svg>
+      </span>
+      <span class="sidebar-hide-collapsed truncate">Fleet Registry</span>
     </span>
-    <span class="sidebar-hide-collapsed truncate">Fleet Registry</span>
+    <span class="sidebar-hide-collapsed px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 {% if active_tab == 'fleet' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-ldg-navy{% endif %}">
+      {{ sidebar_counts.fleet_total|default:0 }}
+    </span>
   </a>
 
   <a href="{% url 'web_admin_staff' %}"
-     class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'staff' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
-    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'staff' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1m-4 6H2v-2a4 4 0 014-4h7a4 4 0 014 4v2zm-5-9a4 4 0 110-8 4 4 0 010 8zm6-3a3 3 0 110-6 3 3 0 010 6z" />
-      </svg>
+     class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'staff' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
+    <span class="flex items-center gap-3 min-w-0">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'staff' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1m-4 6H2v-2a4 4 0 014-4h7a4 4 0 014 4v2zm-5-9a4 4 0 110-8 4 4 0 010 8zm6-3a3 3 0 110-6 3 3 0 010 6z" />
+        </svg>
+      </span>
+      <span class="sidebar-hide-collapsed truncate">Staff &amp; Drivers</span>
     </span>
-    <span class="sidebar-hide-collapsed truncate">Staff &amp; Drivers</span>
+    <span class="sidebar-hide-collapsed px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 {% if active_tab == 'staff' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-ldg-navy{% endif %}">
+      {{ sidebar_counts.drivers_total|default:0 }}
+    </span>
   </a>
 
   <a href="{% url 'web_admin_trips' %}"
-     class="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'trips' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
-    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'trips' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-      </svg>
+     class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm transition-all {% if active_tab == 'trips' %}font-semibold bg-ldg-navy text-white shadow-sm border-l-4 border-ldg-gold{% else %}font-medium text-slate-600 hover:bg-slate-100 hover:text-ldg-navy{% endif %}">
+    <span class="flex items-center gap-3 min-w-0">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors {% if active_tab == 'trips' %}bg-white/15 text-ldg-gold-light{% else %}bg-slate-100 text-slate-500 group-hover:bg-ldg-navy/10 group-hover:text-ldg-navy{% endif %}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+      </span>
+      <span class="sidebar-hide-collapsed truncate">Trips &amp; Bookings</span>
     </span>
-    <span class="sidebar-hide-collapsed truncate">Trips &amp; Bookings</span>
+    <span class="sidebar-hide-collapsed px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 {% if active_tab == 'trips' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-ldg-navy{% endif %}">
+      {{ sidebar_counts.trips|default:0 }}
+    </span>
   </a>
 
   <a href="{% url 'web_admin_pricing' %}"

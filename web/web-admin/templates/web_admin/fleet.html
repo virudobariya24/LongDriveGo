@@ -30,6 +30,42 @@
       <input id="plate" name="plate" type="text" required placeholder="GJ-01-MN-1234"
              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
     </div>
+    <div>
+      <label for="transmission" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Transmission</label>
+      <select id="transmission" name="transmission"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+        <option value="Manual">Manual</option>
+        <option value="Auto">Auto</option>
+      </select>
+    </div>
+    <div>
+      <label for="fuel_type" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Fuel Type</label>
+      <select id="fuel_type" name="fuel_type"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+        <option value="Petrol">Petrol</option>
+        <option value="Diesel">Diesel</option>
+      </select>
+    </div>
+    <div>
+      <label for="seats" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Seats</label>
+      <select id="seats" name="seats"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+        <option value="5">5 Seats</option>
+        <option value="7">7 Seats</option>
+      </select>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <label for="daily_rate" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Daily &#8377;</label>
+        <input id="daily_rate" name="daily_rate" type="number" min="500" placeholder="2499"
+               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+      </div>
+      <div>
+        <label for="hourly_rate" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Hourly &#8377;</label>
+        <input id="hourly_rate" name="hourly_rate" type="number" min="50" placeholder="249"
+               class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+      </div>
+    </div>
     <button type="submit"
             class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors ldg-btn-press">
       + Add Vehicle
@@ -47,10 +83,10 @@
       <a href="?status=On+Trip" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'On Trip' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-slate-700{% endif %}">On Trip</a>
       <a href="?status=Maintenance" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'Maintenance' %}bg-ldg-rust text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Maintenance</a>
     </div>
-    <form method="get" class="flex gap-2">
+    <form method="get" class="flex w-full sm:w-auto gap-2">
       <input type="text" name="q" value="{{ query }}" placeholder="Search model or plate..."
-             class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
-      <button type="submit" class="px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
+             class="w-full min-w-0 flex-1 sm:w-56 rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+      <button type="submit" class="shrink-0 px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
         Filter
       </button>
     </form>
@@ -58,33 +94,46 @@
 
   <div class="overflow-x-auto">
     <table class="min-w-full text-left text-sm">
-      <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+      <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50/70">
         <tr>
-          <th class="py-3 pr-4">ID</th>
-          <th class="py-3 pr-4">Model</th>
-          <th class="py-3 pr-4">Category</th>
-          <th class="py-3 pr-4">Plate</th>
-          <th class="py-3 pr-4">Assigned Driver</th>
-          <th class="py-3 pr-4">Status</th>
-          <th class="py-3 text-right">Actions</th>
+          <th class="py-3 px-3 whitespace-nowrap">ID</th>
+          <th class="py-3 px-3 min-w-[220px]">Vehicle &amp; Specs</th>
+          <th class="py-3 px-3 whitespace-nowrap">Plate</th>
+          <th class="py-3 px-3 whitespace-nowrap">Tariff</th>
+          <th class="py-3 px-3 whitespace-nowrap">Assigned Driver</th>
+          <th class="py-3 px-3 whitespace-nowrap">Status</th>
+          <th class="py-3 px-3 text-right whitespace-nowrap">Actions</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
         {% for v in fleet %}
-        <tr>
-          <td class="py-3.5 pr-4 font-semibold text-slate-900">{{ v.code }}</td>
-          <td class="py-3.5 pr-4 text-slate-800">{{ v.model }}</td>
-          <td class="py-3.5 pr-4 text-slate-600">{{ v.category }}</td>
-          <td class="py-3.5 pr-4 font-mono text-xs text-slate-700">{{ v.plate }}</td>
-          <td class="py-3.5 pr-4 font-medium {% if v.assigned_driver %}text-ldg-navy{% else %}text-slate-400{% endif %}">
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3.5 px-3 font-semibold text-slate-900 whitespace-nowrap">{{ v.code }}</td>
+          <td class="py-3.5 px-3">
+            <p class="font-semibold text-slate-900">{{ v.model }}</p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-600">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 font-medium">{{ v.category }}</span>
+              <span>{{ v.transmission }}</span>
+              <span>&middot;</span>
+              <span>{{ v.fuel_type }}</span>
+              <span>&middot;</span>
+              <span>{{ v.seats }} Seats</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-3 font-mono text-xs text-slate-700 whitespace-nowrap">{{ v.plate }}</td>
+          <td class="py-3.5 px-3 text-xs whitespace-nowrap">
+            <span class="block font-bold text-ldg-navy">&#8377;{{ v.daily_rate }}/day</span>
+            <span class="block text-slate-400">&#8377;{{ v.hourly_rate }}/hr</span>
+          </td>
+          <td class="py-3.5 px-3 font-medium whitespace-nowrap {% if v.assigned_driver %}text-ldg-navy{% else %}text-slate-400{% endif %}">
             {% if v.assigned_driver %}{{ v.assigned_driver.name }}{% else %}&mdash;{% endif %}
           </td>
-          <td class="py-3.5 pr-4">
+          <td class="py-3.5 px-3 whitespace-nowrap">
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Available' %}bg-emerald-50 text-ldg-navy{% elif v.status == 'On Trip' %}bg-ldg-gold-soft text-ldg-gold{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
               {{ v.status }}
             </span>
           </td>
-          <td class="py-3.5 text-right whitespace-nowrap space-x-2">
+          <td class="py-3.5 px-3 text-right whitespace-nowrap space-x-2">
             {% if v.status != 'On Trip' %}
               <form method="post" class="inline">
                 {% csrf_token %}

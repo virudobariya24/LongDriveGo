@@ -40,10 +40,10 @@
   </script>
 
   <!-- Custom Theme Variables & Helpers -->
-  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}?v=3" />
+  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}?v=4" />
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
   <!-- Skip to main content for keyboard accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ldg-gold focus:text-white focus:font-semibold">
     Skip to content
@@ -71,7 +71,7 @@
     {% include 'shared_ui/components/footer.html' %}
   {% endblock %}
 
-  <script src="{% static 'shared_ui/js/main.js' %}?v=3" defer></script>
+  <script src="{% static 'shared_ui/js/main.js' %}?v=4" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

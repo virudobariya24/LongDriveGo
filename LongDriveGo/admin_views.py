@@ -2,7 +2,11 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
 from fleet.models import Booking, Driver, PricingCorridor, Vehicle
-from fleet.services import complete_booking_and_release, ensure_seed_data
+from fleet.services import (
+    auto_assign_pending_booking,
+    complete_booking_and_release,
+    ensure_seed_data,
+)
 
 
 DEFAULT_SETTINGS = {
@@ -27,10 +31,16 @@ def admin_overview(request):
     on_trip_drivers = [d for d in drivers if d.status == Driver.STATUS_ON_TRIP]
     pending_trips = [t for t in trips if t.status == Booking.STATUS_PENDING]
 
+    total_fleet = fleet.count()
+    avail_pct = round((len(available_cars) / total_fleet) * 100) if total_fleet else 0
+    trip_pct = round((len(on_trip_cars) / total_fleet) * 100) if total_fleet else 0
+    maint_pct = max(0, 100 - avail_pct - trip_pct) if total_fleet else 0
+    total_revenue = sum(t.total_fare for t in trips)
+
     context = {
         "active_tab": "overview",
         "stats": {
-            "total_fleet": fleet.count(),
+            "total_fleet": total_fleet,
             "available_cars": len(available_cars),
             "on_trip_cars": len(on_trip_cars),
             "maintenance_cars": len(maintenance_cars),
@@ -38,6 +48,10 @@ def admin_overview(request):
             "free_drivers": len(free_drivers),
             "on_trip_drivers": len(on_trip_drivers),
             "pending_trips": len(pending_trips),
+            "total_revenue": f"{total_revenue:,}",
+            "avail_pct": avail_pct,
+            "trip_pct": trip_pct,
+            "maint_pct": maint_pct,
         },
         "on_trip_cars": on_trip_cars,
         "free_drivers": free_drivers,
@@ -56,6 +70,21 @@ def admin_fleet(request):
             model = request.POST.get("model", "").strip()
             category = request.POST.get("category", "Executive Sedan").strip()
             plate = request.POST.get("plate", "").strip().upper()
+            transmission = request.POST.get("transmission", Vehicle.TRANSMISSION_MANUAL).strip()
+            fuel_type = request.POST.get("fuel_type", Vehicle.FUEL_PETROL).strip()
+            try:
+                seats = int(request.POST.get("seats", 5))
+            except ValueError:
+                seats = 5
+            try:
+                daily_rate = int(request.POST.get("daily_rate") or Vehicle.CATEGORY_RATES.get(category, 2499))
+            except ValueError:
+                daily_rate = Vehicle.CATEGORY_RATES.get(category, 2499)
+            try:
+                hourly_rate = int(request.POST.get("hourly_rate") or max(149, daily_rate // 10))
+            except ValueError:
+                hourly_rate = max(149, daily_rate // 10)
+
             if model and plate:
                 if Vehicle.objects.filter(plate=plate).exists():
                     messages.error(request, f"Plate {plate} is already registered.")
@@ -70,7 +99,11 @@ def admin_fleet(request):
                         model=model,
                         category=category,
                         plate=plate,
-                        daily_rate=Vehicle.CATEGORY_RATES.get(category, 2499),
+                        transmission=transmission,
+                        fuel_type=fuel_type,
+                        seats=seats,
+                        daily_rate=daily_rate,
+                        hourly_rate=hourly_rate,
                         status=Vehicle.STATUS_AVAILABLE,
                     )
                     messages.success(request, f"Vehicle {model} ({plate}) added as Available.")
@@ -149,10 +182,14 @@ def admin_staff(request):
                 messages.success(request, f"{driver.name} is now {driver.status}.")
         return redirect("web_admin_staff")
 
+    status_filter = request.GET.get("status", "All")
     staff = Driver.objects.select_related("current_vehicle").all()
+    if status_filter != "All":
+        staff = staff.filter(status=status_filter)
     return render(request, "web_admin/staff.html", {
         "active_tab": "staff",
         "staff": staff,
+        "status_filter": status_filter,
     })
 
 
@@ -166,6 +203,21 @@ def admin_trips(request):
         if action == "complete":
             complete_booking_and_release(trip)
             messages.success(request, f"Trip {trip.code} completed. Car & driver are now Free/Available.")
+        elif action == "auto_assign":
+            if auto_assign_pending_booking(trip):
+                messages.success(
+                    request,
+                    f"Auto-assigned {trip.vehicle.model} ({trip.vehicle.plate}) & {trip.driver.name} to {trip.code}.",
+                )
+            else:
+                messages.warning(
+                    request,
+                    f"No free {trip.category} or free driver available right now for {trip.code}.",
+                )
+        elif action == "en_route":
+            trip.status = Booking.STATUS_EN_ROUTE
+            trip.save(update_fields=["status"])
+            messages.success(request, f"Trip {trip.code} marked En Route.")
         else:
             new_status = request.POST.get("status")
             if new_status:
@@ -175,14 +227,16 @@ def admin_trips(request):
         return redirect("web_admin_trips")
 
     status_filter = request.GET.get("status", "All")
-    trips = Booking.objects.select_related("vehicle", "driver").all()
-    if status_filter != "All":
-        trips = trips.filter(status=status_filter)
+    all_trips = Booking.objects.select_related("vehicle", "driver").all()
+    trips = all_trips if status_filter == "All" else all_trips.filter(status=status_filter)
 
     return render(request, "web_admin/trips.html", {
         "active_tab": "trips",
         "trips": trips,
         "status_filter": status_filter,
+        "total_revenue": sum(t.total_fare for t in all_trips),
+        "pending_count": sum(1 for t in all_trips if t.status == Booking.STATUS_PENDING),
+        "active_count": sum(1 for t in all_trips if t.status in (Booking.STATUS_CONFIRMED, Booking.STATUS_EN_ROUTE)),
     })
 
 
@@ -197,8 +251,12 @@ def admin_pricing(request):
             per_km = request.POST.get("per_km", "0").strip()
             if corridor and base_fare.isdigit() and per_km.isdigit():
                 next_num = PricingCorridor.objects.count() + 1
+                code = f"ZON-{next_num:02d}"
+                while PricingCorridor.objects.filter(code=code).exists():
+                    next_num += 1
+                    code = f"ZON-{next_num:02d}"
                 PricingCorridor.objects.create(
-                    code=f"ZON-{next_num:02d}",
+                    code=code,
                     corridor=corridor,
                     base_fare=int(base_fare),
                     per_km=int(per_km),
@@ -212,6 +270,11 @@ def admin_pricing(request):
             zone.active = not zone.active
             zone.save(update_fields=["active"])
             messages.success(request, f"Updated {zone.corridor} availability.")
+        elif action == "delete":
+            zone = get_object_or_404(PricingCorridor, code=request.POST.get("zone_id"))
+            name = zone.corridor
+            zone.delete()
+            messages.success(request, f"Removed corridor {name}.")
         return redirect("web_admin_pricing")
 
     return render(request, "web_admin/pricing.html", {

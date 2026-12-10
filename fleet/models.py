@@ -41,10 +41,19 @@ class Vehicle(models.Model):
         "Tourer Van": 4499,
     }
 
+    TRANSMISSION_MANUAL = "Manual"
+    TRANSMISSION_AUTO = "Auto"
+    FUEL_PETROL = "Petrol"
+    FUEL_DIESEL = "Diesel"
+
     code = models.CharField(max_length=20, unique=True)
     model = models.CharField(max_length=120)
     category = models.CharField(max_length=60)
     plate = models.CharField(max_length=30, unique=True)
+    transmission = models.CharField(max_length=20, default=TRANSMISSION_MANUAL)
+    fuel_type = models.CharField(max_length=20, default=FUEL_PETROL)
+    seats = models.PositiveSmallIntegerField(default=5)
+    hourly_rate = models.PositiveIntegerField(default=199)
     daily_rate = models.PositiveIntegerField(default=2499)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_AVAILABLE)
     assigned_driver = models.OneToOneField(

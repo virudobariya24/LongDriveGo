@@ -4,6 +4,22 @@
 {% block admin_heading %}Trips &amp; Bookings{% endblock %}
 
 {% block admin_content %}
+<!-- Summary Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Trips</p>
+    <p class="mt-1 text-2xl font-extrabold text-ldg-navy">{{ active_count }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Queue</p>
+    <p class="mt-1 text-2xl font-extrabold text-ldg-rust">{{ pending_count }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Bookings Value</p>
+    <p class="mt-1 text-2xl font-extrabold text-ldg-gold">&#8377;{{ total_revenue }}</p>
+  </div>
+</div>
+
 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
     <h2 class="text-lg font-bold text-slate-900">Trip Dispatch Control</h2>
@@ -27,7 +43,7 @@
           <th class="py-3 pr-4">Driver</th>
           <th class="py-3 pr-4">Fare</th>
           <th class="py-3 pr-4">Status</th>
-          <th class="py-3 text-right">Action</th>
+          <th class="py-3 text-right">Actions</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -51,8 +67,34 @@
               {{ trip.status }}
             </span>
           </td>
-          <td class="py-3.5 text-right whitespace-nowrap">
-            {% if trip.status != 'Completed' %}
+          <td class="py-3.5 text-right whitespace-nowrap space-x-1.5">
+            {% if trip.status == 'Pending' %}
+              <form method="post" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="auto_assign" />
+                <input type="hidden" name="trip_id" value="{{ trip.code }}" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white transition-colors">
+                  Auto-Assign
+                </button>
+              </form>
+            {% elif trip.status == 'Confirmed' %}
+              <form method="post" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="en_route" />
+                <input type="hidden" name="trip_id" value="{{ trip.code }}" />
+                <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-ldg-gold-soft text-ldg-gold hover:bg-ldg-gold hover:text-white transition-colors">
+                  Start Trip
+                </button>
+              </form>
+              <form method="post" class="inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="complete" />
+                <input type="hidden" name="trip_id" value="{{ trip.code }}" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white transition-colors">
+                  Complete &amp; Free
+                </button>
+              </form>
+            {% elif trip.status == 'En Route' %}
               <form method="post" class="inline">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="complete" />

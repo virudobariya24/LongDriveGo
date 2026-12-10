@@ -36,7 +36,15 @@
 </div>
 
 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-  <h2 class="text-lg font-bold text-slate-900 mb-4">Driver Availability &amp; Assigned Car</h2>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <h2 class="text-lg font-bold text-slate-900">Driver Availability &amp; Assigned Car</h2>
+    <div class="flex flex-wrap gap-2">
+      <a href="?status=All" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'All' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700{% endif %}">All</a>
+      <a href="?status=Free" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'Free' %}bg-ldg-navy text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Free</a>
+      <a href="?status=On+Trip" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'On Trip' %}bg-ldg-gold text-white{% else %}bg-slate-100 text-slate-700{% endif %}">On Trip</a>
+      <a href="?status=Off+Duty" class="px-2.5 py-1 rounded-lg text-xs font-semibold {% if status_filter == 'Off Duty' %}bg-slate-700 text-white{% else %}bg-slate-100 text-slate-700{% endif %}">Off Duty</a>
+    </div>
+  </div>
   <div class="overflow-x-auto">
     <table class="min-w-full text-left text-sm">
       <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">

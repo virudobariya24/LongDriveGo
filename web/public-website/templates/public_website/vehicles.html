@@ -1,0 +1,233 @@
+{% extends 'shared_ui/base.html' %}
+
+{% block title %}Self-Drive Vehicles — LongDriveGo{% endblock %}
+
+{% block content %}
+<!-- Top Banner -->
+<section class="bg-gradient-to-r from-ldg-navy to-ldg-navy-dark text-white border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="space-y-2 ldg-animate-enter">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold/25 text-ldg-gold-light border border-ldg-gold/50">
+        Unlimited Kilometres &amp; Zero Deposit
+      </span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Self-Drive Car Fleet</h1>
+      <p class="text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+        Filter by transmission, fuel type, seating capacity, and switch between hourly or daily tariffs.
+      </p>
+    </div>
+
+    <!-- Hourly / Daily Tariff Chips -->
+    <div class="inline-flex self-start md:self-auto items-center p-1 rounded-xl bg-white/10 border border-white/15 shrink-0">
+      <button type="button" data-tariff-chip="daily"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors {% if selected_tariff == 'daily' %}bg-ldg-gold text-white shadow-sm{% else %}text-emerald-100 hover:text-white{% endif %}">
+        Daily Tariff
+      </button>
+      <button type="button" data-tariff-chip="hourly"
+              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors {% if selected_tariff == 'hourly' %}bg-ldg-gold text-white shadow-sm{% else %}text-emerald-100 hover:text-white{% endif %}">
+        Hourly Tariff
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Filters + Vehicle Grid -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+  <!-- Filter Bar -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Transmission Filter -->
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Transmission</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter-group="transmission" data-filter-value="All"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_transmission == 'All' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            All
+          </button>
+          <button type="button" data-filter-group="transmission" data-filter-value="Manual"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_transmission == 'Manual' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            Manual
+          </button>
+          <button type="button" data-filter-group="transmission" data-filter-value="Auto"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_transmission == 'Auto' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            Auto
+          </button>
+        </div>
+      </div>
+
+      <!-- Fuel Filter -->
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Fuel Type</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter-group="fuel" data-filter-value="All"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_fuel == 'All' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            All
+          </button>
+          <button type="button" data-filter-group="fuel" data-filter-value="Petrol"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_fuel == 'Petrol' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            Petrol
+          </button>
+          <button type="button" data-filter-group="fuel" data-filter-value="Diesel"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_fuel == 'Diesel' %}bg-ldg-navy text-white border-ldg-navy{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-navy{% endif %}">
+            Diesel
+          </button>
+        </div>
+      </div>
+
+      <!-- Seating Capacity Pills -->
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Seating Capacity</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter-group="seats" data-filter-value="All"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_seats == 'All' %}bg-ldg-gold text-white border-ldg-gold{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-gold{% endif %}">
+            All
+          </button>
+          <button type="button" data-filter-group="seats" data-filter-value="5"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_seats == '5' %}bg-ldg-gold text-white border-ldg-gold{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-gold{% endif %}">
+            5 Seats
+          </button>
+          <button type="button" data-filter-group="seats" data-filter-value="7"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors {% if selected_seats == '7' %}bg-ldg-gold text-white border-ldg-gold{% else %}bg-slate-50 text-slate-700 border-slate-200 hover:border-ldg-gold{% endif %}">
+            7 Seats
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <p class="text-slate-600">
+        Showing <span id="vehicle-count" class="font-bold text-ldg-navy">{{ vehicles|length }}</span> self-drive car{{ vehicles|length|pluralize }}
+      </p>
+      <button id="vehicle-filter-reset" type="button" class="font-semibold text-ldg-rust hover:underline">
+        Reset all filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Responsive Grid of Self-Drive Cars -->
+  <div id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for v in vehicles %}
+    <article data-vehicle-card
+             data-transmission="{{ v.transmission }}"
+             data-fuel="{{ v.fuel_type }}"
+             data-seats="{{ v.seats }}"
+             data-daily="{{ v.daily_rate }}"
+             data-hourly="{{ v.hourly_rate }}"
+             class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm ldg-card-hover flex flex-col justify-between gap-5">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-ldg-navy/10 text-ldg-navy">{{ v.category }}</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold {% if v.status == 'Available' %}bg-emerald-50 text-ldg-navy{% elif v.status == 'On Trip' %}bg-ldg-gold-soft text-ldg-gold{% else %}bg-ldg-rust-soft text-ldg-rust{% endif %}">
+            {{ v.status }}
+          </span>
+        </div>
+
+        <h2 class="text-lg font-bold text-slate-900">{{ v.model }}</h2>
+        <p class="text-xs font-mono text-slate-500 mt-0.5">{{ v.plate }}</p>
+
+        <!-- Spec Pills -->
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">{{ v.transmission }}</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">{{ v.fuel_type }}</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-ldg-gold-soft text-ldg-gold">{{ v.seats }} Seats</span>
+        </div>
+
+        <!-- Tariff Chip -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-baseline justify-between gap-2">
+          <div>
+            <p class="text-2xl font-extrabold text-ldg-navy">
+              <span data-tariff-price>&#8377;{% if selected_tariff == 'hourly' %}{{ v.hourly_rate }}{% else %}{{ v.daily_rate }}{% endif %}</span>
+              <span data-tariff-unit class="text-xs font-medium text-slate-500">/{% if selected_tariff == 'hourly' %}hr{% else %}day{% endif %}</span>
+            </p>
+            <p class="text-[11px] font-semibold text-ldg-rust mt-0.5">Unlimited km &middot; &#8377;0 Deposit</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600" data-tariff-badge>
+            {% if selected_tariff == 'hourly' %}Hourly{% else %}Daily{% endif %}
+          </span>
+        </div>
+      </div>
+
+      {% if v.status == 'Available' %}
+        <button type="button"
+                data-book-vehicle
+                data-model="{{ v.model }}"
+                data-category="{{ v.category }}"
+                data-transmission="{{ v.transmission }}"
+                data-seats="{{ v.seats }}"
+                class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white shadow-sm ldg-btn-press">
+          Book Now
+        </button>
+      {% else %}
+        <button type="button" disabled
+                class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-slate-100 text-slate-400 cursor-not-allowed">
+          {{ v.status }}
+        </button>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <div id="vehicle-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+    <p class="text-base font-bold text-slate-900">No cars match the selected filters.</p>
+    <p class="text-sm text-slate-500 mt-1">Try changing transmission, fuel type, or seating capacity.</p>
+  </div>
+</section>
+
+<!-- Book Now Modal -->
+<div id="book-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-ldg-gold">Instant Auto-Assign</span>
+        <h2 id="book-modal-title" class="text-lg font-bold text-ldg-navy">Book Self-Drive Car</h2>
+        <p id="book-modal-meta" class="text-xs text-slate-500 mt-0.5"></p>
+      </div>
+      <button id="book-modal-close" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <form method="post" action="{% url 'public_home' %}" class="space-y-3.5">
+      {% csrf_token %}
+      <input id="book-modal-category" type="hidden" name="category" value="Executive Sedan" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="modal-name" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Your Name</label>
+          <input id="modal-name" name="customer_name" type="text" required placeholder="e.g., Meet Patel"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+        </div>
+        <div>
+          <label for="modal-phone" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Phone</label>
+          <input id="modal-phone" name="customer_phone" type="tel" required placeholder="+91 98765 43210"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="modal-hub" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Pickup Hub (Gujarat)</label>
+          <select id="modal-hub" name="pickup_hub"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20">
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Surat">Surat</option>
+            <option value="Vadodara">Vadodara</option>
+            <option value="Rajkot">Rajkot</option>
+            <option value="Gandhinagar">Gandhinagar</option>
+            <option value="Bhavnagar">Bhavnagar</option>
+            <option value="Jamnagar">Jamnagar</option>
+            <option value="Junagadh">Junagadh</option>
+          </select>
+        </div>
+        <div>
+          <label for="modal-days" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Rental Days</label>
+          <input id="modal-days" name="days" type="number" min="1" max="30" value="2"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-ldg-navy focus:ring-2 focus:ring-ldg-navy/20" />
+        </div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-ldg-navy hover:bg-ldg-navy-dark text-white ldg-btn-press">
+        Confirm &amp; Auto-Assign
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

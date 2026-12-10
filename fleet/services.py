@@ -18,6 +18,10 @@ def ensure_seed_data():
         model="Toyota Innova Crysta",
         category="Highway SUV",
         plate="GJ-01-MG-4421",
+        transmission=Vehicle.TRANSMISSION_AUTO,
+        fuel_type=Vehicle.FUEL_DIESEL,
+        seats=7,
+        hourly_rate=349,
         daily_rate=3299,
         status=Vehicle.STATUS_ON_TRIP,
         assigned_driver=d1,
@@ -27,6 +31,10 @@ def ensure_seed_data():
         model="Honda City ZX",
         category="Executive Sedan",
         plate="GJ-05-PQ-8810",
+        transmission=Vehicle.TRANSMISSION_AUTO,
+        fuel_type=Vehicle.FUEL_PETROL,
+        seats=5,
+        hourly_rate=249,
         daily_rate=2499,
         status=Vehicle.STATUS_AVAILABLE,
     )
@@ -35,6 +43,10 @@ def ensure_seed_data():
         model="Force Urbania",
         category="Tourer Van",
         plate="GJ-06-AB-1904",
+        transmission=Vehicle.TRANSMISSION_MANUAL,
+        fuel_type=Vehicle.FUEL_DIESEL,
+        seats=7,
+        hourly_rate=449,
         daily_rate=4499,
         status=Vehicle.STATUS_MAINTENANCE,
     )
@@ -43,6 +55,10 @@ def ensure_seed_data():
         model="Maruti Swift ZXi",
         category="Compact Hatchback",
         plate="GJ-03-CD-5520",
+        transmission=Vehicle.TRANSMISSION_MANUAL,
+        fuel_type=Vehicle.FUEL_PETROL,
+        seats=5,
+        hourly_rate=179,
         daily_rate=1899,
         status=Vehicle.STATUS_AVAILABLE,
     )
@@ -51,7 +67,23 @@ def ensure_seed_data():
         model="Hyundai Verna SX",
         category="Executive Sedan",
         plate="GJ-18-XY-7712",
+        transmission=Vehicle.TRANSMISSION_MANUAL,
+        fuel_type=Vehicle.FUEL_DIESEL,
+        seats=5,
+        hourly_rate=239,
         daily_rate=2499,
+        status=Vehicle.STATUS_AVAILABLE,
+    )
+    Vehicle.objects.create(
+        code="LDG-V06",
+        model="Mahindra XUV700",
+        category="Highway SUV",
+        plate="GJ-01-KL-9090",
+        transmission=Vehicle.TRANSMISSION_AUTO,
+        fuel_type=Vehicle.FUEL_DIESEL,
+        seats=7,
+        hourly_rate=369,
+        daily_rate=3499,
         status=Vehicle.STATUS_AVAILABLE,
     )
 
@@ -148,3 +180,34 @@ def complete_booking_and_release(booking):
         booking.driver.save(update_fields=["status"])
     booking.status = Booking.STATUS_COMPLETED
     booking.save(update_fields=["status"])
+
+
+@transaction.atomic
+def auto_assign_pending_booking(booking):
+    """Try to auto-assign an Available vehicle + Free driver to a Pending booking."""
+    if booking.status == Booking.STATUS_COMPLETED:
+        return False
+
+    vehicle = booking.vehicle or Vehicle.objects.filter(
+        category=booking.category, status=Vehicle.STATUS_AVAILABLE
+    ).first()
+    driver = booking.driver or (
+        Driver.objects.filter(status=Driver.STATUS_FREE, city__iexact=booking.pickup_hub).first()
+        or Driver.objects.filter(status=Driver.STATUS_FREE).first()
+    )
+
+    if not (vehicle and driver):
+        return False
+
+    vehicle.status = Vehicle.STATUS_ON_TRIP
+    vehicle.assigned_driver = driver
+    vehicle.save(update_fields=["status", "assigned_driver"])
+
+    driver.status = Driver.STATUS_ON_TRIP
+    driver.save(update_fields=["status"])
+
+    booking.vehicle = vehicle
+    booking.driver = driver
+    booking.status = Booking.STATUS_CONFIRMED
+    booking.save(update_fields=["vehicle", "driver", "status"])
+    return True

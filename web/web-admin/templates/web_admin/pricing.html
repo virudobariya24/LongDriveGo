@@ -46,14 +46,24 @@
         <h3 class="mt-2 font-bold text-slate-900">{{ z.corridor }}</h3>
         <p class="mt-1 text-sm text-slate-600">Base: &#8377;{{ z.base_fare }} &middot; &#8377;{{ z.per_km }}/km</p>
       </div>
-      <form method="post">
-        {% csrf_token %}
-        <input type="hidden" name="action" value="toggle" />
-        <input type="hidden" name="zone_id" value="{{ z.code }}" />
-        <button type="submit" class="w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition-colors">
-          {% if z.active %}Pause Corridor{% else %}Activate Corridor{% endif %}
-        </button>
-      </form>
+      <div class="flex gap-2">
+        <form method="post" class="flex-1">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="toggle" />
+          <input type="hidden" name="zone_id" value="{{ z.code }}" />
+          <button type="submit" class="w-full py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition-colors">
+            {% if z.active %}Pause{% else %}Activate{% endif %}
+          </button>
+        </form>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete" />
+          <input type="hidden" name="zone_id" value="{{ z.code }}" />
+          <button type="submit" class="px-3 py-2 rounded-lg text-xs font-semibold bg-ldg-rust-soft text-ldg-rust hover:bg-ldg-rust hover:text-white transition-colors">
+            Delete
+          </button>
+        </form>
+      </div>
     </div>
     {% endfor %}
   </div>
