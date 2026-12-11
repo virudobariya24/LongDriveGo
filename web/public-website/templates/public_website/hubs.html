@@ -1,0 +1,181 @@
+{% extends 'shared_ui/base.html' %}
+
+{% block title %}Hyderabad Hub Locations — LongDriveGo{% endblock %}
+
+{% block content %}
+<!-- Top Banner -->
+<section class="bg-gradient-to-r from-ldg-navy via-ldg-navy-dark to-slate-900 text-white border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="space-y-2 ldg-animate-enter">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-ldg-gold/25 text-ldg-gold-light border border-ldg-gold/50">
+        <span class="w-2 h-2 rounded-full bg-ldg-gold-light ldg-live-dot"></span>
+        Hyderabad Pickup &amp; Return Yards
+      </span>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Hub Locations</h1>
+      <p class="text-sm sm:text-base text-emerald-100/90 max-w-2xl">
+        Click any Hyderabad hub card below to center Google Maps on that yard, view operating hours, or call the hub desk directly.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <button id="locate-me-btn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ldg-rust hover:bg-ldg-rust-dark text-white shadow-sm transition-colors ldg-btn-press">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 0v4m0-4h4m-4 0H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="locate-me-text">My Live Location</span>
+      </button>
+      <button id="reset-hub-map" type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors ldg-btn-press">
+        Show Hyderabad Overview
+      </button>
+      <a href="{% url 'vehicle_listing' %}"
+         class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ldg-gold hover:bg-ldg-gold-light text-white shadow-sm transition-colors ldg-btn-press">
+        Browse Cars
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Hub Cards + Google Map -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+  <!-- Quick Highlights Strip -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 ldg-animate-enter">
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex items-center gap-3.5 ldg-card-hover">
+      <span class="w-10 h-10 rounded-xl bg-ldg-navy/10 text-ldg-navy inline-flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slate-900">3 Hyderabad Hubs</p>
+        <p class="text-xs text-slate-500">Raidurg, Madhapur &amp; Kukatpally</p>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex items-center gap-3.5 ldg-card-hover">
+      <span class="w-10 h-10 rounded-xl bg-ldg-gold-soft text-ldg-gold inline-flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slate-900">24/7 Flagship Yard</p>
+        <p class="text-xs text-slate-500">Instant key handover at Raidurg</p>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex items-center gap-3.5 ldg-card-hover">
+      <span class="w-10 h-10 rounded-xl bg-ldg-rust-soft text-ldg-rust inline-flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slate-900">Zero Deposit Pickup</p>
+        <p class="text-xs text-slate-500">Unlimited km from every yard</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="live-location-status" class="hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium"></div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Hub Cards (Left) -->
+    <div class="lg:col-span-5 space-y-4">
+      {% for hub in hubs %}
+      <article tabindex="0"
+               role="button"
+               aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+               data-hub-card
+               data-hub-id="{{ hub.id }}"
+               data-hub-name="{{ hub.name }}"
+               data-hub-lat="{{ hub.lat }}"
+               data-hub-lng="{{ hub.lng }}"
+               data-hub-address="{{ hub.address }}"
+               data-hub-phone="{{ hub.phone }}"
+               data-hub-hours="{{ hub.hours }}"
+               class="cursor-pointer rounded-2xl border p-5 sm:p-6 shadow-sm transition-all ldg-card-hover focus:outline-none {% if forloop.first %}bg-emerald-50/40 border-ldg-navy ring-2 ring-ldg-navy/25{% else %}bg-white border-slate-200 hover:border-ldg-navy/50{% endif %}">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ldg-gold-soft text-ldg-gold border border-ldg-gold/25">
+              {{ hub.badge }}
+            </span>
+            <h2 class="text-lg font-bold text-ldg-navy mt-2">{{ hub.name }}</h2>
+          </div>
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-ldg-navy/10 text-ldg-navy shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="mt-4 space-y-2.5 text-sm text-slate-600">
+          <div class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-slate-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <p class="leading-relaxed text-xs sm:text-sm">{{ hub.address }}</p>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="text-xs sm:text-sm font-medium text-slate-700">{{ hub.hours }}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80">
+            <a href="tel:{{ hub.tel }}"
+               onclick="event.stopPropagation();"
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ldg-rust hover:text-ldg-rust-dark transition-colors">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>{{ hub.phone }}</span>
+            </a>
+            <div class="flex items-center gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query={{ hub.lat }},{{ hub.lng }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 onclick="event.stopPropagation();"
+                 class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+                Directions
+              </a>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-ldg-navy/10 text-ldg-navy">View Map &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Embedded Interactive Google Map (Right) -->
+    <div class="lg:col-span-7 lg:sticky lg:top-20">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-ldg-navy ldg-live-dot"></span>
+            <span id="active-hub-label" class="text-xs sm:text-sm font-bold text-ldg-navy">
+              Google Map &middot; Raidurg Hub
+            </span>
+          </div>
+          <a id="active-hub-open-gmaps"
+             href="https://www.google.com/maps/search/?api=1&query=17.4349,78.3826"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="text-[11px] font-semibold text-ldg-gold hover:underline">
+            Open in Google Maps &rarr;
+          </a>
+        </div>
+        <iframe id="hyderabad-google-map"
+                title="LongDriveGo Hyderabad Hub Google Map"
+                src="https://maps.google.com/maps?q=17.4349,78.3826&z=15&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                class="w-full h-[360px] sm:h-[440px] lg:h-[540px] border-0 block">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

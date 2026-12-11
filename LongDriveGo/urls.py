@@ -22,6 +22,8 @@ from LongDriveGo import admin_views, public_views
 urlpatterns = [
     path('', public_views.public_home, name='public_home'),
     path('vehicles/', public_views.vehicle_listing, name='vehicle_listing'),
+    path('hubs/', public_views.hub_locations, name='hub_locations'),
+    path('api/locate/', public_views.locate_me_api, name='locate_me_api'),
     path('public-website/', RedirectView.as_view(pattern_name='public_home', permanent=False)),
     path('user/', TemplateView.as_view(template_name='user_panel/dashboard.html'), name='user_panel'),
     path('user-panel/', RedirectView.as_view(pattern_name='user_panel', permanent=False)),

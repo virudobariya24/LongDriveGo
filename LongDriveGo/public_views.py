@@ -1,4 +1,8 @@
+import json
+import urllib.request
+
 from django.contrib import messages
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 
 from fleet.models import Vehicle
@@ -99,3 +103,67 @@ def vehicle_listing(request):
         "selected_seats": seats,
         "selected_tariff": tariff,
     })
+
+
+def hub_locations(request):
+    hubs = [
+        {
+            "id": "raidurg",
+            "name": "Raidurg Hub",
+            "badge": "24/7 Flagship Yard",
+            "lat": 17.4349,
+            "lng": 78.3826,
+            "phone": "+91 90004 78471",
+            "tel": "+919000478471",
+            "address": "Plot 14, Knowledge City Road, Raidurg, Hyderabad, Telangana 500081",
+            "hours": "Open 24/7 (Instant Key Handover)",
+        },
+        {
+            "id": "madhapur",
+            "name": "Madhapur Hub",
+            "badge": "IT Corridor Hub",
+            "lat": 17.4486,
+            "lng": 78.3908,
+            "phone": "+91 90004 78472",
+            "tel": "+919000478472",
+            "address": "Survey 42, 100 Feet Road, Madhapur, Hyderabad, Telangana 500081",
+            "hours": "06:00 AM - 11:30 PM (Daily)",
+        },
+        {
+            "id": "kukatpally",
+            "name": "Kukatpally Hub",
+            "badge": "North-West Hub",
+            "lat": 17.4948,
+            "lng": 78.3996,
+            "phone": "+91 90004 78473",
+            "tel": "+919000478473",
+            "address": "Phase 3, KPHB Main Road, Near JNTU Metro, Kukatpally, Hyderabad, Telangana 500072",
+            "hours": "06:00 AM - 11:00 PM (Daily)",
+        },
+    ]
+    return render(request, "public_website/hubs.html", {"hubs": hubs})
+
+
+def locate_me_api(request):
+    """Server-side IP geolocation fallback when browser GPS permission is blocked."""
+    endpoints = [
+        ("https://ipwho.is/", lambda d: (d.get("success"), d.get("latitude"), d.get("longitude"), d.get("city"))),
+        ("http://ip-api.com/json/", lambda d: (d.get("status") == "success", d.get("lat"), d.get("lon"), d.get("city"))),
+    ]
+    for url, parser in endpoints:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "LongDriveGo/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                ok, lat, lng, city = parser(data)
+                if ok and lat is not None and lng is not None:
+                    return JsonResponse({
+                        "success": True,
+                        "lat": float(lat),
+                        "lng": float(lng),
+                        "city": city or "",
+                    })
+        except Exception:
+            continue
+
+    return JsonResponse({"success": False, "error": "Unable to detect location"}, status=502)

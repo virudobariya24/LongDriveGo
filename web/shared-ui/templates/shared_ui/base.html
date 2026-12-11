@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="{% block meta_description %}LongDriveGo — Reliable long-distance rides, fleet operations, and travel management.{% endblock %}" />
   <title>{% block title %}LongDriveGo{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'shared_ui/images/ldg-logo.svg' %}" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +42,7 @@
   </script>
 
   <!-- Custom Theme Variables & Helpers -->
-  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}?v=4" />
+  <link rel="stylesheet" href="{% static 'shared_ui/css/theme.css' %}?v=12" />
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
@@ -71,7 +73,7 @@
     {% include 'shared_ui/components/footer.html' %}
   {% endblock %}
 
-  <script src="{% static 'shared_ui/js/main.js' %}?v=4" defer></script>
+  <script src="{% static 'shared_ui/js/main.js' %}?v=12" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

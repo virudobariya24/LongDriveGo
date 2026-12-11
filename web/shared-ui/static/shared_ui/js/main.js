@@ -277,4 +277,160 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === modal) modal.classList.add('hidden');
     });
   }
+
+  // Hyderabad Hub Locations Interactive Google Map (/hubs/)
+  const gmapFrame = document.getElementById('hyderabad-google-map');
+  const hubCards = document.querySelectorAll('[data-hub-card]');
+  const activeHubLabel = document.getElementById('active-hub-label');
+  const activeHubLink = document.getElementById('active-hub-open-gmaps');
+  const resetHubBtn = document.getElementById('reset-hub-map');
+  const locateMeBtn = document.getElementById('locate-me-btn');
+  const locateMeText = document.getElementById('locate-me-text');
+  const liveLocationStatus = document.getElementById('live-location-status');
+
+  if (gmapFrame && hubCards.length > 0) {
+    const setActiveCard = (hubId) => {
+      hubCards.forEach((card) => {
+        const isActive = card.dataset.hubId === hubId;
+        card.setAttribute('aria-pressed', String(isActive));
+        card.classList.toggle('bg-emerald-50/40', isActive);
+        card.classList.toggle('border-ldg-navy', isActive);
+        card.classList.toggle('ring-2', isActive);
+        card.classList.toggle('ring-ldg-navy/25', isActive);
+        card.classList.toggle('bg-white', !isActive);
+        card.classList.toggle('border-slate-200', !isActive);
+      });
+    };
+
+    const showLocationBanner = (message, isError = false) => {
+      if (!liveLocationStatus) return;
+      liveLocationStatus.textContent = message;
+      liveLocationStatus.classList.remove(
+        'hidden',
+        'bg-emerald-50',
+        'border-ldg-navy/30',
+        'text-ldg-navy',
+        'bg-ldg-rust-soft',
+        'border-ldg-rust/30',
+        'text-ldg-rust-dark'
+      );
+      if (isError) {
+        liveLocationStatus.classList.add('bg-ldg-rust-soft', 'border-ldg-rust/30', 'text-ldg-rust-dark');
+      } else {
+        liveLocationStatus.classList.add('bg-emerald-50', 'border-ldg-navy/30', 'text-ldg-navy');
+      }
+    };
+
+    const distanceKm = (lat1, lon1, lat2, lon2) => {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    };
+
+    const focusHub = (card) => {
+      const id = card.dataset.hubId;
+      const lat = card.dataset.hubLat;
+      const lng = card.dataset.hubLng;
+      const name = card.dataset.hubName;
+
+      setActiveCard(id);
+      gmapFrame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+      if (activeHubLabel) activeHubLabel.textContent = `Google Map · ${name}`;
+      if (activeHubLink) activeHubLink.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    };
+
+    hubCards.forEach((card) => {
+      card.addEventListener('click', () => focusHub(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          focusHub(card);
+        }
+      });
+    });
+
+    resetHubBtn?.addEventListener('click', () => {
+      gmapFrame.src = 'https://maps.google.com/maps?q=Hyderabad,+Telangana&z=12&output=embed';
+      if (activeHubLabel) activeHubLabel.textContent = 'Google Map · Hyderabad Overview';
+      if (activeHubLink) activeHubLink.href = 'https://www.google.com/maps/search/?api=1&query=Hyderabad,+Telangana';
+    });
+
+    locateMeBtn?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showLocationBanner('Geolocation is not supported by your browser.', true);
+        return;
+      }
+
+      if (locateMeText) locateMeText.textContent = 'Locating...';
+      locateMeBtn.disabled = true;
+
+      const applyDetectedLocation = (latNum, lngNum, sourceLabel) => {
+        const lat = latNum.toFixed(6);
+        const lng = lngNum.toFixed(6);
+
+        setActiveCard('');
+        gmapFrame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+        if (activeHubLabel) activeHubLabel.textContent = `Google Map · ${sourceLabel} (${lat}, ${lng})`;
+        if (activeHubLink) activeHubLink.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+        let nearestName = '';
+        let minKm = Infinity;
+        hubCards.forEach((card) => {
+          const dist = distanceKm(
+            latNum,
+            lngNum,
+            Number(card.dataset.hubLat),
+            Number(card.dataset.hubLng)
+          );
+          if (dist < minKm) {
+            minKm = dist;
+            nearestName = card.dataset.hubName || '';
+          }
+        });
+
+        showLocationBanner(
+          `${sourceLabel} (${lat}, ${lng}). Nearest hub: ${nearestName} (${minKm.toFixed(1)} km away).`
+        );
+      };
+
+      const fallbackToIpLocation = async (gpsErrorCode) => {
+        try {
+          const resp = await fetch('/api/locate/');
+          const data = await resp.json();
+          if (data && data.success && typeof data.lat === 'number' && typeof data.lng === 'number') {
+            const place = data.city ? `Live Network Location: ${data.city}` : 'Live Network Location';
+            applyDetectedLocation(data.lat, data.lng, place);
+            return;
+          }
+        } catch (_) {
+          // Ignore network fallback error and show permission guidance
+        }
+
+        const msg =
+          gpsErrorCode === 1
+            ? 'Browser blocked GPS permission. Open http://localhost:8000/hubs/ or allow Location in chrome://settings/content/location.'
+            : 'Unable to fetch your live location right now. Please check browser Location permission and try again.';
+        showLocationBanner(msg, true);
+      };
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          applyDetectedLocation(position.coords.latitude, position.coords.longitude, 'Your Live GPS Location');
+          if (locateMeText) locateMeText.textContent = 'My Live Location';
+          locateMeBtn.disabled = false;
+        },
+        async (err) => {
+          await fallbackToIpLocation(err.code);
+          if (locateMeText) locateMeText.textContent = 'My Live Location';
+          locateMeBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    });
+  }
 });

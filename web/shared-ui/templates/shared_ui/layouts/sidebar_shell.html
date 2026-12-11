@@ -8,7 +8,7 @@
   <!-- Mobile Sidebar Backdrop -->
   <div id="panel-sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
 
-  <!-- Sleek Fixed Desktop / Slide-in Mobile Sidebar -->
+  <!-- Flush Fixed Desktop / Slide-in Mobile Sidebar -->
   <aside id="panel-sidebar"
          aria-label="Panel Sidebar"
          class="fixed inset-y-0 left-0 z-50 w-64 shrink-0 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen bg-white text-slate-800 transition-all duration-200 ease-in-out flex flex-col shadow-xl lg:shadow-none border-r border-slate-200">
@@ -19,9 +19,7 @@
               aria-expanded="true"
               title="Click LDG to collapse or expand sidebar"
               class="flex items-center gap-3 text-left group focus:outline-none">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-ldg-navy to-ldg-navy-dark text-white font-extrabold text-xs shadow-sm ring-2 ring-ldg-gold/40 group-hover:ring-ldg-gold transition-all shrink-0">
-          LDG
-        </span>
+        {% include 'shared_ui/components/logo_icon.html' with size_class='w-10 h-10 group-hover:scale-105 transition-transform' %}
         <div class="leading-tight sidebar-hide-collapsed">
           <span class="block text-base font-bold tracking-tight text-ldg-navy">LongDriveGo</span>
           <span class="block text-[10px] font-semibold uppercase tracking-widest text-ldg-gold">
@@ -40,7 +38,7 @@
     </div>
 
     <!-- Sidebar Navigation Links -->
-    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+    <nav class="flex-1 overflow-y-auto pr-3 py-4 space-y-1">
       {% block sidebar_nav %}{% endblock %}
     </nav>
 
@@ -62,8 +60,8 @@
 
   <!-- Main Content Area -->
   <div class="flex-1 flex flex-col min-w-0">
-    <!-- Top Bar -->
-    <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <!-- Top Bar (Seamless horizontal divider with sidebar) -->
+    <header class="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <button id="panel-sidebar-toggle"
                 type="button"
@@ -75,9 +73,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <div class="min-w-0">
-          <h1 class="text-lg sm:text-xl font-bold text-ldg-navy truncate">{% block page_heading %}Dashboard{% endblock %}</h1>
-        </div>
+        <p class="text-sm sm:text-base text-slate-500 truncate">
+          Welcome, <span class="font-bold text-slate-900">{% block welcome_role %}Admin{% endblock %}</span>
+        </p>
       </div>
 
       <div class="flex items-center gap-2.5 shrink-0">
